@@ -35,8 +35,8 @@ every flood event and every downstream model.
 A realisation is built on the Gaussian scale and mapped to each quantity's
 marginal distribution by its quantile function (a Gaussian copula):
 \deqn{x = Q\big(\Phi(s)\big),\quad s = (g - \hat{x})/u}
-with the stated mean and standard deviation. A normal quantity with finite
-\code{bounds} is truncated by inverse-CDF transformation, not clipped. Correlation
+with the stated mean and standard deviation. A quantity with finite \code{bounds}
+is truncated by inverse-CDF transformation, not clipped. Correlation
 between non-normal quantities is the Gaussian-scale correlation and differs
 slightly from the correlation of the transformed values.
 

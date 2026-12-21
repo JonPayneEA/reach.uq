@@ -51,10 +51,15 @@ uq_provenance <- function(x) {
 #' - `sources`: one row per source: `source`, `kind`.
 #' - `loadings`: long, sparse: `element`, `source`, `value` (non-zero only).
 #' - `independent`: long: `element`, `source`, `amplitude`.
+#' - `limitations`: `limitation`, one row each.
+#' - `marginal`: `value`, the sorted draws of an empirical quantity.
 #' - `meta`: quantity-level fields.
 #'
-#' `uq_from_tables()` rebuilds the quantity exactly. The original observation
-#' records of the data store are never modified.
+#' `uq_from_tables()` rebuilds the estimate, the uncertainty, every source, the
+#' marginal distribution and the limitations. The free-form provenance list and
+#' the budget components have no table: store [uq_provenance()] beside these if
+#' you need them. The original observation records of the data store are never
+#' modified.
 #'
 #' @param x A [uq_quantity()].
 #' @param tables A list from `uq_to_tables()`.
@@ -87,6 +92,8 @@ uq_to_tables <- function(x) {
                          kind = c(rep("shared", ncol(L)), rep("element-level", length(x@independent))),
                          stringsAsFactors = FALSE),
     loadings = lo, independent = ind,
+    limitations = data.frame(limitation = x@limitations, stringsAsFactors = FALSE),
+    marginal = data.frame(value = as.numeric(x@marginal$values)),
     meta = data.frame(id = x@id, distribution = x@distribution, lower = x@bounds[1L],
                       upper = x@bounds[2L], method_id = x@method_id,
                       method_version = x@method_version, applicability = x@applicability,
@@ -116,5 +123,7 @@ uq_from_tables <- function(tables) {
                 loadings = if (length(sh)) L else NULL, independent = ind,
                 distribution = m$distribution, bounds = c(m$lower, m$upper),
                 bias = obs$bias, index = idx, method_id = m$method_id,
-                method_version = m$method_version, applicability = m$applicability)
+                method_version = m$method_version, applicability = m$applicability,
+                marginal = if (NROW(tables$marginal)) list(values = tables$marginal$value) else list(),
+                limitations = as.character(tables$limitations$limitation))
 }

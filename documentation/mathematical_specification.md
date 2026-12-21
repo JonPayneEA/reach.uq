@@ -67,11 +67,11 @@ Not implemented: events defined by thresholds on the same series (peak timing, e
 
 `uq_correlated` takes a kernel (exponential or Gaussian), a length scale and positions, and builds
 
-    Sigma = u^2 R,   R_ij = exp(-d_ij / ell)   or   exp(-(d_ij / ell)^2)
+    Sigma = u^2 R,   R_ij = exp(-d_ij / ell)   or   exp(-d_ij^2 / (2 ell^2))
 
 Eigen-decompose R. Keep the leading components up to a stated retained variance fraction. Add the discarded variance on the diagonal as an independent part so that marginal variances remain exact. The truncation is recorded on the object. Dense eigendecomposition limits n to `max_n` (default 5000). Beyond that the function refuses. Tested in `test-covariance.R`.
 
-`uq_cov_validate` checks symmetry, finite entries, non-negative diagonal and positive semi-definiteness, and reports failures. It never repairs a matrix.
+`uq_cov_validate` checks symmetry, finite entries, non-negative diagonal and positive semi-definiteness, and reports failures. The tests run on the matrix scaled to a unit diagonal, so they do not depend on units. It never repairs a matrix.
 
 ## 7. Monte Carlo
 
@@ -81,8 +81,9 @@ Each source draws from its own stream, keyed by `hash(seed, source name, batch)`
 - Adding an unrelated source does not change existing sources' draws.
 - A vector draw and a subset draw agree for the same elements.
 - The caller's RNG state is restored on exit.
+- Two different names that hash to one stream are refused (`uq_error_stream`).
 
-Marginals use a Gaussian copula. A score z maps through `Phi(z)` to a uniform and then through the inverse CDF of the stated marginal: normal (truncated by inverse CDF, never clipped), lognormal, uniform, triangular or empirical. The copula fixes the rank structure, not the Pearson correlation of the transformed variables. That distinction is a limit. See `scientific_limitations.md`.
+Marginals use a Gaussian copula. A score z maps through `Phi(z)` to a uniform and then through the inverse CDF of the stated marginal: normal, lognormal, uniform, triangular or empirical. Physical bounds truncate the parametric marginals by inverse CDF. They are never clipped. The copula fixes the rank structure, not the Pearson correlation of the transformed variables. That distinction is a limit. See `scientific_limitations.md`.
 
 Moments are accumulated in batches with Welford and Chan updates. A realisation with a non-finite output is counted and excluded. The number excluded is reported. `uq_convergence` reports the Monte Carlo standard error of the mean and of the standard deviation.
 

@@ -47,7 +47,9 @@
 #'   multiplied by `k`), and optionally `exact_scaling` and `base` (see
 #'   Details).
 #' @param max_lost Largest tolerated share of failed draws.
-#' @param seed Integer or `NULL`. Applied with `set.seed()` when given.
+#' @param seed Integer or `NULL`. With a seed the draws are reproducible and the
+#'   caller's random state is left as it was. With `NULL` the draws come from the
+#'   caller's own stream, so an earlier `set.seed()` governs them.
 #' @return A list: `lower`, `median`, `upper` (the bands), `n_draws`,
 #'   `n_lost`, `withheld` (when `TRUE` the bands are `NULL`) and `seed`.
 #' @examples
@@ -91,11 +93,10 @@ uq_refit_bands <- function(data, refit, predict, n_draws = 500L, level = 0.95, r
   }
   if (!resample && !perturb) .abort("Nothing to draw: set {.arg resample} or give {.arg shared}.", "uq_error_input")
   n_draws <- as.integer(n_draws)
-  if (!is.null(seed)) set.seed(seed)
   probs <- c((1 - level) / 2, 0.5, 1 - (1 - level) / 2)
   curves <- NULL
   lost <- 0L
-  for (d in seq_len(n_draws)) {
+  run <- function() for (d in seq_len(n_draws)) {
     rows <- if (resample) sample.int(n, n, replace = TRUE) else seq_len(n)
     k <- if (perturb) exp(stats::rnorm(length(shared$u), 0, shared$u))[shared$groups] else rep(1, n)
     if (perturb && !resample && exact) {
@@ -105,14 +106,15 @@ uq_refit_bands <- function(data, refit, predict, n_draws = 500L, level = 0.95, r
       if (perturb && !exact) gd <- shared$scale(gd, k[rows])
       fit <- refit(gd)
       if (is.character(fit)) {
-        lost <- lost + 1L
+        lost <<- lost + 1L
         next
       }
       cv <- as.numeric(predict(fit)) * (if (perturb && exact) k[1L] else 1)
     }
-    if (is.null(curves)) curves <- matrix(NA_real_, length(cv), n_draws)
-    curves[, d] <- cv
+    if (is.null(curves)) curves <<- matrix(NA_real_, length(cv), n_draws)
+    curves[, d] <<- cv
   }
+  if (is.null(seed)) run() else .with_seed(seed, run())
   withheld <- lost > max_lost * n_draws || is.null(curves)
   out <- list(lower = NULL, median = NULL, upper = NULL, n_draws = n_draws, n_lost = lost,
               withheld = withheld, seed = seed)

@@ -62,7 +62,8 @@ uq_rainfall_undercatch <- function(p_obs, c, u_c, c_id = NULL, id = NULL) {
 #' proportional independent error is `random_rel`, and the additive
 #' independent error is the resolution term \eqn{d/\sqrt{12}}. Each is optional,
 #' and each omitted component is **recorded as not assessed**, not taken as
-#' zero. Rainfall error is not assumed Gaussian, independent through time or
+#' zero. With nothing assessed at all the call is refused (`uq_error_unassessed`):
+#' state a component as `0` if it is known to be exact. Rainfall error is not assumed Gaussian, independent through time or
 #' independent between gauges: the calibration bias is one source per gauge, and
 #' the same `calibration_id` on two gauges makes them share it.
 #'
@@ -105,6 +106,11 @@ uq_rainfall <- function(rain, id = NULL, units = "mm", resolution = NULL,
   add("random_relative", random_rel, scaling = "relative")
   add("calibration_relative", calibration_rel, scaling = "relative",
       dependence_group = if (is.null(calibration_id)) "calibration" else calibration_id)
+  if (!length(comps) && is.null(undercatch)) {
+    .abort(c("No component of the rainfall uncertainty was assessed.",
+             i = "Missing evidence is not zero. Give at least one component, or state {.code calibration_rel = 0} for an exact record."),
+           "uq_error_unassessed")
+  }
   if (is.null(undercatch)) lim <- c(lim, "not assessed: undercatch (treated as unknown, not as zero)")
   q <- if (length(comps)) {
     uq_from_budget(.uq_budget_class(id = id, components = unname(comps)), rain, id = id,

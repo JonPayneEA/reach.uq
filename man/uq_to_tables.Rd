@@ -29,11 +29,16 @@ this is the schema:
 \item \code{sources}: one row per source: \code{source}, \code{kind}.
 \item \code{loadings}: long, sparse: \code{element}, \code{source}, \code{value} (non-zero only).
 \item \code{independent}: long: \code{element}, \code{source}, \code{amplitude}.
+\item \code{limitations}: \code{limitation}, one row each.
+\item \code{marginal}: \code{value}, the sorted draws of an empirical quantity.
 \item \code{meta}: quantity-level fields.
 }
 
-\code{uq_from_tables()} rebuilds the quantity exactly. The original observation
-records of the data store are never modified.
+\code{uq_from_tables()} rebuilds the estimate, the uncertainty, every source, the
+marginal distribution and the limitations. The free-form provenance list and
+the budget components have no table: store \code{\link[=uq_provenance]{uq_provenance()}} beside these if
+you need them. The original observation records of the data store are never
+modified.
 }
 \examples{
 x <- uq_shared_source(uq_quantity(c(1, 2), u = 0.1, id = "x"), "zero", 0.2)

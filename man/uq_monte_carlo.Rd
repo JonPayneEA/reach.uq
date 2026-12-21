@@ -60,7 +60,9 @@ streams keyed by source identifier, so the same source gives the same draws
 in separate calls with the same \code{seed} and \code{batch_size}. The realisations
 depend on \verb{(seed, batch_size)}, and both are recorded. A realisation whose
 output is not finite, or for which \code{fn} fails, is counted in \code{n_invalid} and
-excluded from the summaries. It is never replaced by zero.
+excluded from the summaries. It is never replaced by zero. An output element
+that is missing at the estimates because an input is missing stays \code{NA} in
+every summary, and does not void the other elements.
 
 Monte Carlo propagation does not need a Jacobian, handles nonlinear and
 discontinuous \eqn{f} (segmented ratings near a boundary), and gives

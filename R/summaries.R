@@ -5,6 +5,12 @@
 # Tier:         1
 # ============================================================ #
 
+# Sample quantiles, `NA` for an element that is missing.
+.quantile <- function(y, probs) {
+  if (anyNA(y)) return(rep(NA_real_, length(probs)))
+  stats::quantile(y, probs, names = FALSE)
+}
+
 #' Standard uncertainty
 #'
 #' \deqn{u(X) = \sqrt{\mathrm{Var}(X)}}
@@ -86,7 +92,7 @@ uq_bounds <- function(x, level = 0.9, type = "quantile") {
     .abort("Quantile bounds need a uq_result with kept samples ({.code keep = TRUE}).", "uq_error_input")
   }
   p <- c((1 - level) / 2, (1 + level) / 2)
-  q <- apply(x@samples, 2L, stats::quantile, probs = p, names = FALSE)
+  q <- apply(x@samples, 2L, .quantile, probs = p)
   q <- matrix(q, nrow = 2L)
   uq_interval(q[1L, ], q[2L, ], type = type, level = level,
               basis = sprintf("central quantile interval of %d realisations (type 7 quantiles); %s",
@@ -132,7 +138,7 @@ uq_components <- function(x, element = NULL) {
   v <- list()
   L <- x@loadings
   for (j in seq_len(ncol(L))) v[[colnames(L)[j]]] <- mean(L[rows, j]^2)
-  for (nm in names(x@independent)) v[[paste0(nm, " (element-level)")]] <- mean(x@independent[[nm]][rows]^2)
+  for (nm in names(x@independent)) v[[.idio_label(nm)]] <- mean(x@independent[[nm]][rows]^2)
   vv <- unlist(v)
   if (!length(vv)) return(data.frame(source = character(), variance = numeric(), standard = numeric(), share = numeric()))
   data.frame(source = names(vv), variance = unname(vv), standard = sqrt(unname(vv)),
@@ -169,7 +175,7 @@ uq_summary <- function(x, zero_tol = 1e-8, probs = c(0.05, 0.5, 0.95)) {
                       mean = x@mean, sd = x@sd, units = x@units, n_valid = x@n_valid,
                       n_invalid = x@n_invalid, stringsAsFactors = FALSE)
     if (!is.null(x@samples)) {
-      qs <- t(apply(x@samples, 2L, stats::quantile, probs = probs, names = FALSE))
+      qs <- t(apply(x@samples, 2L, .quantile, probs = probs))
       colnames(qs) <- sprintf("q%g", probs * 100)
       out <- cbind(out, qs)
     }

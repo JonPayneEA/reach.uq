@@ -28,7 +28,9 @@
 #' in separate calls with the same `seed` and `batch_size`. The realisations
 #' depend on `(seed, batch_size)`, and both are recorded. A realisation whose
 #' output is not finite, or for which `fn` fails, is counted in `n_invalid` and
-#' excluded from the summaries. It is never replaced by zero.
+#' excluded from the summaries. It is never replaced by zero. An output element
+#' that is missing at the estimates because an input is missing stays `NA` in
+#' every summary, and does not void the other elements.
 #'
 #' Monte Carlo propagation does not need a Jacobian, handles nonlinear and
 #' discontinuous \eqn{f} (segmented ratings near a boundary), and gives
@@ -63,6 +65,9 @@ uq_monte_carlo <- function(x, fn, n = 10000L, seed = NULL, batch_size = 1000L,
     .abort("{.arg x} must be a uq_quantity or a list of them.", "uq_error_input")
   }
   if (!is.function(fn)) .abort("{.arg fn} must be a function.", "uq_error_input")
+  if (!is.numeric(n) || length(n) != 1L || !is.finite(n) || n < 2) {
+    .abort("{.arg n} must be one number, at least 2.", "uq_error_input")
+  }
   n <- as.integer(n)
   batch_size <- as.integer(min(batch_size, n))
   if (is.null(seed)) seed <- sample.int(.Machine$integer.max, 1L)
@@ -74,6 +79,7 @@ uq_monte_carlo <- function(x, fn, n = 10000L, seed = NULL, batch_size = 1000L,
     .abort(c("{.arg fn} failed at the input estimates.", x = conditionMessage(e)), "uq_error_invalid")
   })
   m <- length(f0)
+  gap <- is.na(f0) & anyNA(unlist(est, use.names = FALSE))
   nb <- ceiling(n / batch_size)
   mom <- NULL
   kept <- if (keep) vector("list", nb) else NULL
@@ -100,7 +106,7 @@ uq_monte_carlo <- function(x, fn, n = 10000L, seed = NULL, batch_size = 1000L,
         if (!is.null(y) && length(y) == m) Y[r, ] <- y
       }
     }
-    ok <- rowSums(!is.finite(Y)) == 0L
+    ok <- rowSums(!is.finite(Y[, !gap, drop = FALSE])) == 0L
     n_invalid <- n_invalid + sum(!ok)
     Yv <- Y[ok, , drop = FALSE]
     if (nrow(Yv)) {
@@ -122,7 +128,7 @@ uq_monte_carlo <- function(x, fn, n = 10000L, seed = NULL, batch_size = 1000L,
     id = id, units = as.character(units), estimate = f0, mean = mom$mean,
     sd = sqrt(mom$m2 / (mom$n - 1)), samples = samples, valid = NULL,
     n_requested = n, n_valid = mom$n, n_invalid = n_invalid,
-    batch_means = batch_means[rowSums(is.na(batch_means)) == 0L, , drop = FALSE],
+    batch_means = batch_means[rowSums(is.na(batch_means[, !gap, drop = FALSE])) == 0L, , drop = FALSE],
     rng = .rng_record(seed), batch_size = batch_size, method_id = "monte_carlo",
     inputs = vapply(xl, function(q) q@id, character(1)),
     limitations = c("interval is conditional on the input uncertainty model",

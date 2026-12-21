@@ -15,9 +15,11 @@
 #' is rejected with a condition of class `uq_error_covariance`. Any numerical
 #' adjustment a caller wants must be made explicitly, and recorded by the caller.
 #'
-#' Symmetry is tested as \eqn{\max|S - S^T| \le tol \cdot \max(1, \max|S|)}. Positive
-#' semidefiniteness is tested on the smallest eigenvalue of the symmetrised
-#' matrix: \eqn{\lambda_{min} \ge -tol \cdot \max(1, \lambda_{max})}.
+#' The tests do not depend on the units. Symmetry and positive semidefiniteness
+#' are tested on the matrix scaled to a unit diagonal, \eqn{R = D^{-1} S D^{-1}}
+#' with \eqn{D} the standard deviations: \eqn{\max|R - R^T| \le tol} and
+#' \eqn{\lambda_{min}(R) \ge -tol \cdot \lambda_{max}(R)}. A negative variance, or
+#' a zero variance with a non-zero covariance, is invalid.
 #'
 #' @param S A numeric matrix.
 #' @param tol Relative tolerance.
@@ -25,8 +27,8 @@
 #'   \eqn{[-1, 1]}.
 #' @param action `"error"` to abort on failure, `"report"` to return the
 #'   outcome without aborting.
-#' @return Invisibly, a list with `valid`, `min_eigenvalue`, `max_asymmetry` and
-#'   `issues`.
+#' @return Invisibly, a list with `valid`, `min_eigenvalue` and `max_asymmetry`
+#'   (both of the matrix as supplied) and `issues`.
 #' @examples
 #' uq_cov_validate(matrix(c(4, 6, 6, 9), 2))   # singular but valid
 #' uq_cov_validate(matrix(c(1, 2, 2, 1), 2), action = "report")$valid
@@ -41,16 +43,24 @@ uq_cov_validate <- function(S, tol = 1e-8, unit_diagonal = FALSE, action = c("er
   } else if (anyNA(S) || any(!is.finite(S))) {
     issues <- "contains non-finite values"
   } else {
-    scale <- max(1, max(abs(S)))
     asym <- max(abs(S - t(S)))
-    if (asym > tol * scale) issues <- c(issues, sprintf("not symmetric (max asymmetry %.3g)", asym))
+    v <- diag(S)
+    pos <- v > 0
+    d <- ifelse(pos, sqrt(pmax(v, 0)), 1)
+    R <- S / d / rep(d, each = nrow(S))
+    if (any(v < 0)) issues <- c(issues, "negative variance on the diagonal")
+    if (any(S[!pos, ] != 0 & col(S)[!pos, ] != row(S)[!pos, ]) ||
+        any(S[, !pos] != 0 & col(S)[, !pos] != row(S)[, !pos])) {
+      issues <- c(issues, "zero variance with a non-zero covariance")
+    }
+    if (max(abs(R - t(R))) > tol) issues <- c(issues, sprintf("not symmetric (max asymmetry %.3g)", asym))
     if (unit_diagonal) {
       if (any(abs(diag(S) - 1) > tol)) issues <- c(issues, "diagonal is not one")
       if (any(abs(S) > 1 + tol)) issues <- c(issues, "entries outside [-1, 1]")
     }
-    ev <- eigen((S + t(S)) / 2, symmetric = TRUE, only.values = TRUE)$values
-    min_eig <- min(ev)
-    if (min_eig < -tol * max(1, max(ev))) {
+    min_eig <- min(eigen((S + t(S)) / 2, symmetric = TRUE, only.values = TRUE)$values)
+    ev <- eigen((R + t(R)) / 2, symmetric = TRUE, only.values = TRUE)$values
+    if (min(ev) < -tol * max(abs(ev))) {
       issues <- c(issues, sprintf("not positive semidefinite (smallest eigenvalue %.3g)", min_eig))
     }
   }
@@ -88,16 +98,19 @@ uq_cov_from_cor <- function(sd, cor, tol = 1e-8) {
   S
 }
 
-# Eigen-factorise a valid covariance into loadings L with L L' = S. Tiny
-# negative eigenvalues inside the validation tolerance are dropped; the
-# resulting maximum absolute error is recorded, not hidden.
-.factorise <- function(S, tol = 1e-8, rank = NULL) {
+# Eigen-factorise a valid covariance into loadings L with L L' = S. The
+# decomposition is of the correlation matrix, so neither the units nor elements
+# of very different size decide what is kept. Eigenvalues inside the validation
+# tolerance are dropped; the resulting maximum absolute error is recorded, not
+# hidden.
+.factorise <- function(S, tol = 1e-8) {
   S <- (S + t(S)) / 2
-  e <- eigen(S, symmetric = TRUE)
+  d <- sqrt(pmax(diag(S), 0))
+  inv <- ifelse(d > 0, 1 / d, 0)
+  e <- eigen(inv * S * rep(inv, each = nrow(S)), symmetric = TRUE)
   lam <- e$values
-  keep <- lam > tol * max(1, max(lam))
-  if (!is.null(rank)) keep <- keep & seq_along(lam) <= rank
-  L <- e$vectors[, keep, drop = FALSE] %*% diag(sqrt(lam[keep]), sum(keep))
+  keep <- lam > tol * max(lam)
+  L <- d * (e$vectors[, keep, drop = FALSE] %*% diag(sqrt(lam[keep]), sum(keep)))
   err <- if (sum(keep)) max(abs(L %*% t(L) - S)) else max(abs(S))
   list(loadings = L,
        record = list(method = "eigen", rank = sum(keep), n = nrow(S),
@@ -111,8 +124,9 @@ uq_cov_from_cor <- function(sd, cor, tol = 1e-8) {
   mats <- list(x@loadings)
   for (nm in names(x@independent)) {
     a <- x@independent[[nm]]
-    M <- matrix(0, n, n, dimnames = list(NULL, paste0(nm, "::", seq_len(n))))
-    M[cbind(seq_len(n), seq_len(n))] <- a
+    at <- which(is.na(a) | a != 0)
+    M <- matrix(0, n, length(at), dimnames = list(NULL, .idio_names(nm, at)))
+    M[cbind(at, seq_along(at))] <- a[at]
     mats <- c(mats, list(M))
   }
   .merge_cols(mats, n)

@@ -7,6 +7,9 @@
 # Tier:         1
 # ============================================================ #
 
+# Element-level streams are keyed "<id>::", so they never meet a source named "<id>".
+.idio_stream <- function(id) paste0(id, "::")
+
 # M standard normals for a named stream.
 .stream <- function(name, M, seed, batch, ncol = 1L) {
   s <- .hash_seed(seed, name, batch)
@@ -35,12 +38,18 @@
 # source drawn once and shared by name.
 .draw_scores <- function(xl, M, seed, batch) {
   cache <- list()
+  keys <- unlist(lapply(xl, function(q) {
+    c(sub("::[0-9]+$", "::", colnames(q@loadings)),
+      vapply(names(q@independent), function(nm) .idio_stream(.idio_split(nm)$id), ""))
+  }), use.names = FALSE)
+  keys <- unique(keys)
+  .check_streams(keys, vapply(keys, function(k) .hash_seed(seed, k, batch), 1L))
   get_src <- function(nm) {
     if (!is.null(cache[[nm]])) return(cache[[nm]])
     z <- if (grepl("::[0-9]+$", nm)) {
       id <- sub("::[0-9]+$", "", nm)
       i <- as.integer(sub("^.*::", "", nm))
-      drop(.stream_columns(id, i, M, seed, batch))
+      drop(.stream_columns(.idio_stream(id), i, M, seed, batch))
     } else {
       drop(.stream(nm, M, seed, batch))
     }
@@ -60,7 +69,8 @@
       key <- paste0("idio::", nm, "::", n)
       E <- cache[[key]]
       if (is.null(E)) {
-        E <- .stream(nm, M, seed, batch, ncol = n)
+        s <- .idio_split(nm)
+        E <- cbind(matrix(0, M, s$off), .stream(.idio_stream(s$id), M, seed, batch, ncol = n - s$off))
         cache[[key]] <<- E
       }
       G <- G + E * matrix(q@independent[[nm]], M, n, byrow = TRUE)
@@ -81,8 +91,8 @@
 #' A realisation is built on the Gaussian scale and mapped to each quantity's
 #' marginal distribution by its quantile function (a Gaussian copula):
 #' \deqn{x = Q\big(\Phi(s)\big),\quad s = (g - \hat{x})/u}
-#' with the stated mean and standard deviation. A normal quantity with finite
-#' `bounds` is truncated by inverse-CDF transformation, not clipped. Correlation
+#' with the stated mean and standard deviation. A quantity with finite `bounds`
+#' is truncated by inverse-CDF transformation, not clipped. Correlation
 #' between non-normal quantities is the Gaussian-scale correlation and differs
 #' slightly from the correlation of the transformed values.
 #'

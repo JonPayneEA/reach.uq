@@ -19,6 +19,55 @@
 # loadings column named by its id, so a scalar parameter keeps one identity
 # whether it is used once or recycled across a series. Element i of a longer
 # independent part is named "<id>::<i>" whenever it is converted to a column.
+# In a joint vector the elements sit at an offset: the part is then stored as
+# "<id><<+k>>", and its element i is named "<id>::<i-k>", so it stays the same
+# variable as in the original series. .new_quantity() moves an amplitude into a
+# column when both name one variable, so no variable is ever held twice.
+
+.idio_split <- function(nm) {
+  k <- regmatches(nm, regexec("^(.*)<<\\+([0-9]+)>>$", nm))[[1L]]
+  if (length(k)) list(id = k[2L], off = as.integer(k[3L])) else list(id = nm, off = 0L)
+}
+
+.idio_shift <- function(nm, by) {
+  s <- .idio_split(nm)
+  off <- s$off + as.integer(by)
+  if (off == 0L) s$id else sprintf("%s<<+%d>>", s$id, off)
+}
+
+# How an independent part is shown to a reader.
+.idio_label <- function(nm) {
+  vapply(nm, function(k) {
+    s <- .idio_split(k)
+    if (s$off) sprintf("%s (element-level, from position %d)", s$id, s$off + 1L) else paste0(s$id, " (element-level)")
+  }, character(1), USE.NAMES = FALSE)
+}
+
+# Source names of elements `pos` of the independent part `nm`.
+.idio_names <- function(nm, pos) {
+  s <- .idio_split(nm)
+  paste0(s$id, "::", pos - s$off)
+}
+
+# One variable, one place: where a loadings column and an independent part name
+# the same element-level variable, add the amplitude to the column.
+.absorb_idio <- function(loadings, independent) {
+  cn <- colnames(loadings)
+  hit <- grep("::[0-9]+$", cn)
+  if (!length(hit) || !length(independent)) return(list(loadings = loadings, independent = independent))
+  base <- sub("::[0-9]+$", "", cn[hit])
+  elem <- as.integer(sub("^.*::", "", cn[hit]))
+  for (nm in names(independent)) {
+    s <- .idio_split(nm)
+    row <- elem + s$off
+    use <- which(base == s$id & row <= nrow(loadings))
+    if (!length(use)) next
+    at <- cbind(row[use], hit[use])
+    loadings[at] <- loadings[at] + independent[[nm]][row[use]]
+    independent[[nm]][row[use]] <- 0
+  }
+  list(loadings = loadings, independent = independent)
+}
 
 .uq_quantity_class <- S7::new_class(
   "uq_quantity", package = "reach.uq",
@@ -83,6 +132,11 @@
                           limitations = character()) {
   n <- length(estimate)
   if (is.null(loadings)) loadings <- matrix(0, n, 0L)
+  if (n > 1L) {
+    one <- .absorb_idio(loadings, independent)
+    loadings <- one$loadings
+    independent <- one$independent
+  }
   independent <- independent[vapply(independent, function(a) any(is.na(a) | a != 0), logical(1))]
   if (n == 1L && length(independent)) {
     extra <- matrix(unlist(independent, use.names = FALSE), nrow = 1L,
@@ -128,7 +182,7 @@
   nz <- which(amp != 0 & colSums(abs(W)) > 0)
   if (!length(nz)) return(matrix(0, nrow(W), 0L))
   out <- W[, nz, drop = FALSE] * rep(amp[nz], each = nrow(W))
-  colnames(out) <- paste0(id, "::", nz)
+  colnames(out) <- .idio_names(id, nz)
   out
 }
 
@@ -270,9 +324,8 @@
 #'   `"triangular"`. The mean is `estimate` and the standard deviation is the
 #'   standard uncertainty. Dependence between elements is imposed through a
 #'   Gaussian copula.
-#' @param bounds Physical bounds `c(lower, upper)`. For a normal quantity,
-#'   sampling truncates the stated normal distribution by inverse-CDF
-#'   transformation, not by clipping. The sample mean then differs a little from
+#' @param bounds Physical bounds `c(lower, upper)`. Sampling truncates the
+#'   stated distribution by inverse-CDF transformation, not by clipping. The sample mean then differs a little from
 #'   `estimate`. That effect is a property of the bounds, not an error.
 #' @param bias Estimated systematic error, kept apart from the estimate.
 #' @param index Optional time or space index, one per element.
@@ -476,9 +529,10 @@ uq_subset <- function(x, i, id = NULL, max_elements = 5000L) {
 #' Join quantities into one joint vector
 #'
 #' Concatenates quantities so they can be propagated together. Shared sources
-#' are aligned by name, so dependence between the inputs is preserved. If one
-#' quantity appears more than once, its independent part is converted to named
-#' sources so the copies stay perfectly correlated.
+#' are aligned by name, so dependence between the inputs is preserved. Every
+#' element keeps its identity: an element of the joint vector is the same random
+#' variable as the element it came from, so the two cancel when subtracted, and a
+#' quantity that appears twice is perfectly correlated with itself.
 #'
 #' @param ... Quantities, optionally named.
 #' @param id Identifier of the joint quantity.
@@ -497,8 +551,6 @@ uq_combine <- function(..., id = NULL) {
   ns <- vapply(qs, function(q) length(q@estimate), 1L)
   off <- c(0L, cumsum(ns))
   N <- sum(ns)
-  ids <- unlist(lapply(qs, function(q) names(q@independent)), use.names = FALSE)
-  dup <- unique(ids[duplicated(ids)])
   mats <- list()
   indep <- list()
   for (j in seq_along(qs)) {
@@ -510,16 +562,10 @@ uq_combine <- function(..., id = NULL) {
       mats <- c(mats, list(M))
     }
     for (nm in names(q@independent)) {
-      a <- q@independent[[nm]]
-      if (nm %in% dup) {
-        M <- matrix(0, N, ns[j], dimnames = list(NULL, paste0(nm, "::", seq_len(ns[j]))))
-        M[cbind(rows, seq_len(ns[j]))] <- a
-        mats <- c(mats, list(M))
-      } else {
-        full <- numeric(N)
-        full[rows] <- a
-        indep[[nm]] <- full
-      }
+      key <- .idio_shift(nm, off[j])
+      full <- if (is.null(indep[[key]])) numeric(N) else indep[[key]]
+      full[rows] <- full[rows] + q@independent[[nm]]
+      indep[[key]] <- full
     }
   }
   .new_quantity(
@@ -561,7 +607,7 @@ uq_convert <- function(x, factor = 1, offset = 0, units = x@units) {
   show <- seq_len(min(n, max_show))
   est <- paste(signif(x@estimate[show], digits), collapse = ", ")
   uu <- paste(signif(u[show], digits), collapse = ", ")
-  src <- c(colnames(x@loadings), if (length(x@independent)) paste0(names(x@independent), " (element-level)"))
+  src <- c(colnames(x@loadings), if (length(x@independent)) .idio_label(names(x@independent)))
   c(sprintf("<uq_quantity> %s  [%s]  n = %d", x@id, if (is.na(x@units)) "units not set" else x@units, n),
     sprintf("  estimate: %s%s", est, if (n > max_show) ", ..." else ""),
     sprintf("  standard uncertainty: %s%s", uu, if (n > max_show) ", ..." else ""),

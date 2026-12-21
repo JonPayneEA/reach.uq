@@ -22,3 +22,7 @@ Each entry gives the decision, the reason and the consequence. Entries marked **
 | D-16 | Two series must not share an `id`. Element-level noise is tied to position under an id. | Found during testing: same `id` gave identical noise. | `share_id` in `uq_from_budget` and `gauge_id` in `uq_stage` make sharing explicit. |
 | D-17 | `NAMESPACE` and `man/` are generated. `R/00_package.R` sorts first so that `.s7_print` exists at load. | S7 external generic must precede methods. | Do not rename that file. |
 | D-18 | Spelling is UK English. Strings carry no em dashes. | Project style. | Checked by grep. |
+| D-19 | Covariance checks and factorisation work on the matrix scaled to a unit diagonal. | An absolute tolerance dropped real variance: a covariance with u near 1e-5 became zero. | Results do not depend on units. |
+| D-20 | An element-level variable is stored once. Elements of a joint vector carry their offset. | `x - x[i]` and `uq_combine()` treated one variable as two. | Element identity holds through subtraction, combination, sampling and tables. |
+| D-21 | Two source names that hash to one random stream are an error. | A collision silently correlates independent sources in Monte Carlo. | Rare refusals (`uq_error_stream`), resolved by another seed. Draws for a given seed differ from versions before December 2026. |
+| D-22 | `uq_rainfall()` with nothing assessed is refused. | It reported u = 0, which reads as exact. | Callers state `0` for an exact record. |

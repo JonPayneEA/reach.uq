@@ -23,8 +23,8 @@ uq_cov_validate(
 outcome without aborting.}
 }
 \value{
-Invisibly, a list with \code{valid}, \code{min_eigenvalue}, \code{max_asymmetry} and
-\code{issues}.
+Invisibly, a list with \code{valid}, \code{min_eigenvalue} and \code{max_asymmetry}
+(both of the matrix as supplied) and \code{issues}.
 }
 \description{
 Checks that a matrix is finite, square, symmetric within tolerance and
@@ -34,9 +34,11 @@ is rejected with a condition of class \code{uq_error_covariance}. Any numerical
 adjustment a caller wants must be made explicitly, and recorded by the caller.
 }
 \details{
-Symmetry is tested as \eqn{\max|S - S^T| \le tol \cdot \max(1, \max|S|)}. Positive
-semidefiniteness is tested on the smallest eigenvalue of the symmetrised
-matrix: \eqn{\lambda_{min} \ge -tol \cdot \max(1, \lambda_{max})}.
+The tests do not depend on the units. Symmetry and positive semidefiniteness
+are tested on the matrix scaled to a unit diagonal, \eqn{R = D^{-1} S D^{-1}}
+with \eqn{D} the standard deviations: \eqn{\max|R - R^T| \le tol} and
+\eqn{\lambda_{min}(R) \ge -tol \cdot \lambda_{max}(R)}. A negative variance, or
+a zero variance with a non-zero covariance, is invalid.
 }
 \examples{
 uq_cov_validate(matrix(c(4, 6, 6, 9), 2))   # singular but valid

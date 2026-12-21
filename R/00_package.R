@@ -79,13 +79,28 @@
 }
 
 # A stable integer seed from (base seed, stream name, batch). Polynomial hash
-# in doubles, exact below 2^53.
+# in doubles, exact below 2^53. The multiplier exceeds any batch number or code
+# point in use, so names or batches that differ in one or two places cannot meet
+# (with a small multiplier such as 31, "Aa" and "BB" give one seed). It depends
+# on the seed, so a chance collision goes away under another seed.
 .hash_seed <- function(seed, name, batch = 1L) {
   m <- 2147483647
   h <- as.numeric(seed) %% m
-  for (ch in utf8ToInt(name)) h <- (h * 31 + ch) %% m
-  h <- (h * 31 + as.numeric(batch)) %% m
+  r <- 2097169 + 2 * ((h * 48271) %% m %% 524288)
+  for (ch in utf8ToInt(name)) h <- (h * r + ch) %% m
+  h <- (h * r + as.numeric(batch)) %% m
   as.integer(max(h, 1))
+}
+
+# Distinct names on one stream would be silently correlated: refuse instead.
+.check_streams <- function(names, seeds) {
+  names_u <- !duplicated(names)
+  if (anyDuplicated(seeds[names_u])) {
+    clash <- names[names_u][seeds[names_u] %in% seeds[names_u][duplicated(seeds[names_u])]]
+    .abort(c("Different sources would share random draws under this seed: {.val {clash}}.",
+             i = "Use another {.arg seed}."), "uq_error_stream")
+  }
+  invisible(NULL)
 }
 
 .rng_record <- function(seed) {

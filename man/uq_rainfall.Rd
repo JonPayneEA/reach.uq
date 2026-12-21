@@ -47,7 +47,8 @@ where the shared multiplicative bias \eqn{b} is \code{calibration_rel}, the
 proportional independent error is \code{random_rel}, and the additive
 independent error is the resolution term \eqn{d/\sqrt{12}}. Each is optional,
 and each omitted component is \strong{recorded as not assessed}, not taken as
-zero. Rainfall error is not assumed Gaussian, independent through time or
+zero. With nothing assessed at all the call is refused (\code{uq_error_unassessed}):
+state a component as \code{0} if it is known to be exact. Rainfall error is not assumed Gaussian, independent through time or
 independent between gauges: the calibration bias is one source per gauge, and
 the same \code{calibration_id} on two gauges makes them share it.
 }

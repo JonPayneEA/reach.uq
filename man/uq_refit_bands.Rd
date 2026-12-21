@@ -40,7 +40,9 @@ Details).}
 
 \item{max_lost}{Largest tolerated share of failed draws.}
 
-\item{seed}{Integer or \code{NULL}. Applied with \code{set.seed()} when given.}
+\item{seed}{Integer or \code{NULL}. With a seed the draws are reproducible and the
+caller's random state is left as it was. With \code{NULL} the draws come from the
+caller's own stream, so an earlier \code{set.seed()} governs them.}
 }
 \value{
 A list: \code{lower}, \code{median}, \code{upper} (the bands), \code{n_draws},

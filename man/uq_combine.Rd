@@ -16,9 +16,10 @@ A \code{uq_quantity} whose elements are those of the inputs in order.
 }
 \description{
 Concatenates quantities so they can be propagated together. Shared sources
-are aligned by name, so dependence between the inputs is preserved. If one
-quantity appears more than once, its independent part is converted to named
-sources so the copies stay perfectly correlated.
+are aligned by name, so dependence between the inputs is preserved. Every
+element keeps its identity: an element of the joint vector is the same random
+variable as the element it came from, so the two cancel when subtracted, and a
+quantity that appears twice is perfectly correlated with itself.
 }
 \examples{
 a <- uq_quantity(1, u = 0.1, id = "a")

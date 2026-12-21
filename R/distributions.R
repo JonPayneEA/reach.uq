@@ -154,6 +154,39 @@ uq_empirical <- function(samples, id = NULL, units = NA_character_) {
                 method_id = "empirical")
 }
 
+# Marginal distribution function at `x`, one value per element.
+.marginal_cdf <- function(dist, x, est, sd) {
+  switch(dist,
+    normal = stats::pnorm(x, est, sd),
+    lognormal = {
+      s2 <- log1p((sd / est)^2)
+      stats::plnorm(x, log(est) - s2 / 2, sqrt(s2))
+    },
+    uniform = stats::punif(x, est - sd * sqrt(3), est + sd * sqrt(3)),
+    triangular = {
+      z <- pmin(pmax((x - est) / (sd * sqrt(6)), -1), 1)
+      ifelse(z <= 0, (1 + z)^2 / 2, 1 - (1 - z)^2 / 2)
+    })
+}
+
+# Scores whose marginal transform follows the distribution truncated to `bounds`.
+.truncate_scores <- function(S, dist, est, sd, bounds) {
+  on <- which(sd > 0)
+  if (!length(on)) return(S)
+  a <- .marginal_cdf(dist, bounds[1L], est[on], sd[on])
+  b <- .marginal_cdf(dist, bounds[2L], est[on], sd[on])
+  if (any(b <= a)) {
+    .abort("The stated {dist} distribution has no probability inside [{bounds[1L]}, {bounds[2L]}].",
+           "uq_error_input")
+  }
+  M <- nrow(S)
+  A <- matrix(a, M, length(on), byrow = TRUE)
+  B <- matrix(b, M, length(on), byrow = TRUE)
+  P <- A + stats::pnorm(S[, on, drop = FALSE]) * (B - A)
+  S[, on] <- stats::qnorm(pmin(pmax(P, .Machine$double.eps), 1 - .Machine$double.eps))
+  S
+}
+
 # Marginal transform: standardised Gaussian scores S (M x n) -> realisations.
 # `est` and `sd` are length-n; columns with sd == 0 return `est`.
 .marginal_transform <- function(q, S, est, sd) {
@@ -162,22 +195,9 @@ uq_empirical <- function(samples, id = NULL, units = NA_character_) {
   dist <- q@distribution
   E <- matrix(est, M, n, byrow = TRUE)
   SD <- matrix(sd, M, n, byrow = TRUE)
+  if (dist != "empirical" && any(is.finite(q@bounds))) S <- .truncate_scores(S, dist, est, sd, q@bounds)
   X <- switch(dist,
-    normal = {
-      lo <- q@bounds[1L]
-      hi <- q@bounds[2L]
-      if (is.finite(lo) || is.finite(hi)) {
-        a <- stats::pnorm((lo - est) / sd)
-        b <- stats::pnorm((hi - est) / sd)
-        A <- matrix(a, M, n, byrow = TRUE)
-        B <- matrix(b, M, n, byrow = TRUE)
-        P <- A + stats::pnorm(S) * (B - A)
-        P <- pmin(pmax(P, .Machine$double.eps), 1 - .Machine$double.eps)
-        E + SD * stats::qnorm(P)
-      } else {
-        E + SD * S
-      }
-    },
+    normal = E + SD * S,
     lognormal = {
       if (any(est <= 0, na.rm = TRUE)) .abort("A lognormal quantity needs a positive estimate.", "uq_error_input")
       s2 <- log1p((sd / est)^2)

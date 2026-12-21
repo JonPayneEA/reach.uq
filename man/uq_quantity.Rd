@@ -44,9 +44,8 @@ Carlo propagation: \code{"normal"}, \code{"lognormal"}, \code{"uniform"} or
 standard uncertainty. Dependence between elements is imposed through a
 Gaussian copula.}
 
-\item{bounds}{Physical bounds \code{c(lower, upper)}. For a normal quantity,
-sampling truncates the stated normal distribution by inverse-CDF
-transformation, not by clipping. The sample mean then differs a little from
+\item{bounds}{Physical bounds \code{c(lower, upper)}. Sampling truncates the
+stated distribution by inverse-CDF transformation, not by clipping. The sample mean then differs a little from
 \code{estimate}. That effect is a property of the bounds, not an error.}
 
 \item{bias}{Estimated systematic error, kept apart from the estimate.}

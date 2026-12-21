@@ -17,10 +17,11 @@ uq_integrate(
 \arguments{
 \item{x}{A \code{\link[=uq_quantity]{uq_quantity()}} series.}
 
-\item{dt}{Time step in seconds: one number, or (rectangular) one per element,
+\item{dt}{Time step in seconds (or a \code{difftime}): one number, or (rectangular) one per element,
 or (trapezoid) one per interval (\code{length(x) - 1}). Ignored if \code{time} is given.}
 
-\item{time}{Optional \code{POSIXct} or numeric (seconds) times, one per element.}
+\item{time}{Optional times, one per element: \code{POSIXct}, \code{Date}, \code{difftime}, or
+numeric seconds. Dates and difftimes are converted to seconds.}
 
 \item{rule}{\code{"rectangular"} or \code{"trapezoid"}.}
 

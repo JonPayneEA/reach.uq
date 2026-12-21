@@ -58,6 +58,7 @@ All errors have class `uq_error` plus one of the following. All warnings have cl
 | `uq_error_input` | An argument is invalid or missing (the commonest class). |
 | `uq_error_length` | Lengths do not conform. |
 | `uq_error_size` | A guard limit is exceeded. |
+| `uq_error_stream` | Two source names would share random draws under the given seed. Use another seed. |
 | `uq_error_unassessed` | A budget component has no assessed magnitude and a value is requested. |
 | `uq_error_invalid` | A user function fails at the estimate. |
 | `uq_error_covariance` | A covariance matrix fails validation. |

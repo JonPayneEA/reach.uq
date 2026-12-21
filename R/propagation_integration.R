@@ -5,6 +5,15 @@
 # Tier:         1
 # ============================================================ #
 
+# Times or steps as numeric seconds. A bare number is taken as seconds.
+.as_seconds <- function(x) {
+  if (inherits(x, "Date")) return(as.numeric(x) * 86400)
+  if (inherits(x, "difftime")) return(as.numeric(x, units = "secs"))
+  if (inherits(x, "POSIXt")) return(as.numeric(as.POSIXct(x)))
+  if (!is.numeric(x)) .abort("Times must be POSIXct, Date, difftime or numeric seconds.", "uq_error_input")
+  as.numeric(x)
+}
+
 #' Integrate an uncertain series over time
 #'
 #' Event volume from discharge \eqn{Q} is the weighted sum
@@ -23,9 +32,10 @@
 #' the window as `window`.
 #'
 #' @param x A [uq_quantity()] series.
-#' @param dt Time step in seconds: one number, or (rectangular) one per element,
+#' @param dt Time step in seconds (or a `difftime`): one number, or (rectangular) one per element,
 #'   or (trapezoid) one per interval (`length(x) - 1`). Ignored if `time` is given.
-#' @param time Optional `POSIXct` or numeric (seconds) times, one per element.
+#' @param time Optional times, one per element: `POSIXct`, `Date`, `difftime`, or
+#'   numeric seconds. Dates and difftimes are converted to seconds.
 #' @param rule `"rectangular"` or `"trapezoid"`.
 #' @param window Optional integer or logical index of the elements to integrate.
 #'   Weights are zero outside it, and trapezoid end weights apply at its ends.
@@ -46,12 +56,13 @@ uq_integrate <- function(x, dt = NULL, time = NULL, rule = c("rectangular", "tra
   m <- length(sel)
   if (!is.null(time)) {
     if (length(time) != n) .abort("{.arg time} needs one value per element.", "uq_error_length")
-    tt <- as.numeric(time)
+    tt <- .as_seconds(time)
     if (is.unsorted(tt, strictly = TRUE)) .abort("{.arg time} must be strictly increasing.", "uq_error_input")
     iv <- diff(tt[sel])
     dtv <- if (rule == "rectangular") c(iv, if (m > 1L) utils::tail(iv, 1L) else NA_real_) else iv
   } else {
     if (is.null(dt)) .abort("Give {.arg dt} or {.arg time}.", "uq_error_input")
+    dt <- .as_seconds(dt)
     .check_numeric(dt, "dt", finite = TRUE)
     if (any(dt <= 0)) .abort("{.arg dt} must be positive.", "uq_error_input")
     dtv <- dt

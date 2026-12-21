@@ -15,8 +15,8 @@ State these before anyone relies on a reach.uq number.
 
 ## Of what was verified
 
-9. **Analytical cases only.** The tests check reference cases A to H and closed forms. They do not check agreement with measured data, with UKCEH tools, or with the existing reach.rate uncertainty.
-10. **No integration with reach.rate or reach.hydro.** The tests use closures. The reach.rate integration test is skipped because the package is not installed here.
+9. **Analytical cases only.** The tests check reference cases A to H and closed forms. They do not check agreement with measured data or with UKCEH tools. The resampling moved from reach.rate gives identical seeded output there.
+10. **No integration with reach.rate or reach.hydro.** The tests in this package use closures. reach.rate calls `uq_refit_bands()`, and reach.hydro holds one unconnected prototype. The reach.rate integration test is skipped because the package is not installed here.
 11. **Locale.** `R CMD check` ran in a container without an `en_US.UTF-8` locale. See `validation/mathematical_test_results.md`.
 12. **No Windows run.** Not tested.
 

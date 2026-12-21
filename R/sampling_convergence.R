@@ -44,10 +44,10 @@ uq_convergence <- function(x, probs = c(0.05, 0.5, 0.95), threshold = NULL, tol 
     if (!is.null(x@samples)) {
       y <- x@samples[, j]
       B <- nrow(x@batch_means)
-      qs <- stats::quantile(y, probs, names = FALSE)
+      qs <- .quantile(y, probs)
       blk <- cut(seq_along(y), breaks = min(max(B, 2L), 20L), labels = FALSE)
       for (k in seq_along(probs)) {
-        qb <- vapply(split(y, blk), stats::quantile, numeric(1), probs = probs[k], names = FALSE)
+        qb <- vapply(split(y, blk), .quantile, numeric(1), probs = probs[k])
         row[[sprintf("q%g", probs[k] * 100)]] <- qs[k]
         row[[sprintf("se_q%g", probs[k] * 100)]] <- stats::sd(qb) / sqrt(length(qb))
       }
@@ -55,7 +55,7 @@ uq_convergence <- function(x, probs = c(0.05, 0.5, 0.95), threshold = NULL, tol 
         p <- mean(y > threshold)
         row$p_exceed <- p
         row$se_p_exceed <- sqrt(p * (1 - p) / length(y))
-        row$rel_se_p_exceed <- if (p > 0) sqrt((1 - p) / (p * length(y))) else Inf
+        row$rel_se_p_exceed <- if (is.na(p)) NA_real_ else if (p > 0) sqrt((1 - p) / (p * length(y))) else Inf
       }
     }
     row

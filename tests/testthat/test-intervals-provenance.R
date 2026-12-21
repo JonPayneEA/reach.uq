@@ -70,7 +70,7 @@ test_that("the persistence tables round-trip a quantity exactly", {
     uq_component("d", standard_uncertainty = 0.005, dependence_group = "zero"))),
     id = "stage", units = "m", index = c(10, 20, 30))
   tb <- uq_to_tables(h)
-  expect_named(tb, c("observations", "sources", "loadings", "independent", "meta"))
+  expect_named(tb, c("observations", "sources", "loadings", "independent", "limitations", "marginal", "meta"))
   expect_equal(nrow(tb$sources), 2)                         # shared definitions stored once
   back <- uq_from_tables(tb)
   expect_equal(back@estimate, h@estimate)
