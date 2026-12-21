@@ -24,6 +24,7 @@ State these before anyone relies on a reach.uq number.
 
 13. **No magnitudes supplied.** The package ships no instrument, datum, resolution or undercatch values. The example profile is illustrative. Every magnitude is the user's responsibility.
 14. **No standards compliance.** No claim is made against ISO 748, ISO 4373, ISO 1438 or the GUM. The equations are standard in form. The standards texts were not available to check.
+15. **Rainfall resolution is applied per step.** `uq_rainfall()` treats the resolution term as independent noise at every step, including dry ones. For a tipping bucket the quantisation error of an accumulation is bounded by about one tip. The package therefore overstates accumulated resolution uncertainty (3.14 mm against 0.058 mm for a month at one gauge) and, through the zero bound, makes Monte Carlo and first-order totals disagree. See `validation/rain_gauge_example.md`. A cumulative-bound model is not implemented.
 
 ## Not implemented
 
