@@ -1,5 +1,10 @@
 # Using reach.uq from the flode packages
 
+> **In plain English.** This is a design note, not a finished feature.
+> It sets out which package should own which job when `reach.uq` is
+> wired into the wider flode and reach tools, and what has and has not
+> been tested. Treat it as a plan.
+
 ## Division of responsibility
 
 | Concern                                                      | Owner       |

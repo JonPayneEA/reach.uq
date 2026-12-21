@@ -1,5 +1,10 @@
 # Introduction to reach.uq
 
+> **In plain English.** `reach.uq` is a small toolkit for carrying doubt
+> through calculations. Other packages decide what the physics is. This
+> one says how uncertain the answer is. Start here for the idea, then
+> follow the links to the guide and the worked examples.
+
 The domain packages define physical and statistical relationships.
 `reach.uq` represents uncertainty and propagates it through those
 relationships. Application packages interpret the result.

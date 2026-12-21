@@ -1,5 +1,12 @@
 # Methods gallery
 
+> **In plain English.** There are several ways to put a number on doubt,
+> and they suit different jobs. Some work from a stated bound on an
+> instrument. Some work from repeated readings. Some push the doubt
+> through a formula by algebra, and some by brute-force simulation. This
+> page shows each method on one small example and one picture, so you
+> can see what it does before deciding which you need.
+
 One example and one figure per method. Every number plotted is computed
 by the package. Inputs are illustrative and are not measurements of any
 real gauge. The equations are in

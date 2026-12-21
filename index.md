@@ -112,7 +112,13 @@ Six realisations of exponentially correlated error
 For the equations behind each of these, see the user guide:
 [`vignette("user-guide")`](https://jonpaynea.github.io/reach.uq/articles/user-guide.md).
 [`vignette("methods-gallery")`](https://jonpaynea.github.io/reach.uq/articles/methods-gallery.md)
-has one worked example with a figure for each method.
+has one worked example with a figure for each method. The real-data
+articles cover
+[`vignette("rainfall")`](https://jonpaynea.github.io/reach.uq/articles/rainfall.md),
+[`vignette("level")`](https://jonpaynea.github.io/reach.uq/articles/level.md),
+[`vignette("flow")`](https://jonpaynea.github.io/reach.uq/articles/flow.md)
+and
+[`vignette("ratings")`](https://jonpaynea.github.io/reach.uq/articles/ratings.md).
 
 ## What it provides
 
