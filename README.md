@@ -74,7 +74,7 @@ A first-order result is only as good as the linearisation. At a step in a rating
 
 ![Six realisations of exponentially correlated error](man/figures/correlated-errors.png)
 
-For the equations behind each of these, see the user guide: `vignette("user-guide")`.
+For the equations behind each of these, see the user guide: `vignette("user-guide")`. `vignette("methods-gallery")` has one worked example with a figure for each method.
 
 ## What it provides
 

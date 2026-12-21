@@ -23,6 +23,6 @@ reference:
     contents: [uq_standard, uq_expanded, uq_bounds, uq_components, uq_summary, uq_provenance, uq_to_tables, uq_validate]
 articles:
   - title: Guides
-    contents: [user-guide, introduction, rating-uncertainty, flode-integration]
+    contents: [user-guide, methods-gallery, introduction, rating-uncertainty, flode-integration]
 news:
   cran_dates: false
