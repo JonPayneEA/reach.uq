@@ -1,0 +1,12 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  flode-integration: flode-integration.html
+  introduction: introduction.html
+  rating-uncertainty: rating-uncertainty.html
+  user-guide: user-guide.html
+last_built: 2026-12-21T14:15Z
+urls:
+  reference: https://jonpaynea.github.io/reach.uq/reference
+  article: https://jonpaynea.github.io/reach.uq/articles

@@ -1,0 +1,287 @@
+# reach.uq
+
+Uncertainty quantification for the flode ecosystem.
+
+The domain packages define physical and statistical relationships.
+`reach.uq` represents uncertainty and propagates it through those
+relationships. Application packages interpret the result.
+
+**Status: development, version 0.0.0.9000.** Phases 0 and 1 of the
+specification are complete. The equation-based parts of Phases 2, 4 and
+6 are implemented from the JCGM equations. No UKCEH source code has been
+supplied, so no UKCEH method is implemented or claimed to be reproduced.
+See `documentation/`.
+
+## The idea
+
+A `uq_quantity` is a reference estimate plus loadings on named,
+independent sources. Two quantities that use the same source name share
+a random variable, so dependence survives every later calculation:
+
+``` r
+
+library(reach.uq)
+
+x <- uq_quantity(10, u = 2, id = "x")
+uq_standard(uq_difference(x, x))      # 0: the same source cancels
+
+# A gauge-zero error shared by every timestep
+h <- uq_quantity(c(1.2, 1.5, 2.1), u = 0.002, id = "stage")
+h <- uq_shared_source(h, "gauge_zero", u = 0.005)
+
+# Through a rating, supplied as a closure by the domain package
+C <- uq_quantity(10, u = 0.2, id = "C")
+Q <- uq_propagate(list(h = h, C = C), function(h, C) C * h^1.6)
+uq_components(Q)                      # which source contributes what
+```
+
+Covariance is stored as `LL' + diag(a^2)`, never densely. A ten-year
+15-minute record (about 350,000 steps) integrates in seconds and a few
+hundred megabytes.
+
+## Examples
+
+Each figure below is computed by the package. The scripts are in
+`inst/examples/`.
+
+### Real rain gauge data through reach.io
+
+One month (January 2024) of 15-minute rainfall for three Environment
+Agency gauges near Bristol, downloaded with
+`reach.io::download_hydrology()`.
+
+![Paulton gauge: the wettest 12 hours with 2u bars, and the month’s
+accumulation with its 2u band](reference/figures/rain-gauge.png)
+
+Paulton gauge: the wettest 12 hours with 2u bars, and the month’s
+accumulation with its 2u band
+
+| Gauge | Monthly total (mm) | Standard uncertainty (mm) | Note |
+|----|---:|---:|----|
+| Paulton | 97.8 | 5.8 | Good, 0.2 mm tip size |
+| Barrow Gurney | 83.4 | 5.2 | Flagged Suspect for every step |
+| Keynsham | 98.9 | 4.9 | 27 steps missing, resolution not assessed |
+
+The 5 per cent calibration uncertainty is an **assumption** for
+illustration. It is not a measurement of these gauges, and it dominates
+every total. Naming the calibration source as shared across the three
+gauges raises the uncertainty of their mean from 2.7 mm to 4.7 mm.
+
+The example also exposed a limitation.
+[`uq_rainfall()`](https://jonpaynea.github.io/reach.uq/reference/uq_rainfall.md)
+treats the resolution term as independent noise at every step. For a
+tipping bucket that overstates the accumulated resolution uncertainty.
+See `validation/rain_gauge_example.md` and limitation 15 in
+`documentation/scientific_limitations.md`.
+
+### Shared error against independent noise
+
+Summing n readings of u = 1 gives u = sqrt(n) when the error is
+independent and u = n when one systematic source is shared.
+
+![Standard uncertainty of a sum against the number of readings, for
+shared and independent
+error](reference/figures/shared-vs-independent.png)
+
+Standard uncertainty of a sum against the number of readings, for shared
+and independent error
+
+### First order against Monte Carlo
+
+A first-order result is only as good as the linearisation. At a step in
+a rating, the derivative sees almost none of the discontinuity. Monte
+Carlo does.
+
+![Monte Carlo draws split across a rating step, with the narrow
+first-order band](reference/figures/first-order-vs-monte-carlo.png)
+
+Monte Carlo draws split across a rating step, with the narrow
+first-order band
+
+### Correlated error through time
+
+[`uq_correlated()`](https://jonpaynea.github.io/reach.uq/reference/uq_correlated.md)
+builds temporal or spatial dependence from a kernel while keeping
+marginal variances exact.
+
+![Six realisations of exponentially correlated
+error](reference/figures/correlated-errors.png)
+
+Six realisations of exponentially correlated error
+
+For the equations behind each of these, see the user guide:
+[`vignette("user-guide")`](https://jonpaynea.github.io/reach.uq/articles/user-guide.md).
+
+## What it provides
+
+- Uncertain quantities, components, budgets and intervals with explicit
+  semantics.
+- Type A, Type B and resolution evaluation. No default distribution is
+  assumed.
+- Covariance validation that rejects invalid matrices and repairs
+  nothing.
+- Weighted sums, time integration, sum, difference, product, ratio and
+  water balance.
+- First-order propagation with analytical, supplied or numerical
+  Jacobians.
+- Monte Carlo propagation with per-source random streams, batching and
+  recorded seeds.
+- Bootstrap with an explicit resampling unit.
+- Stage, rainfall and undercatch measurement models.
+- Log-residual rating statistics, with the divisor stated.
+
+## Boundaries
+
+`reach.uq` imports only `S7`, `cli`, `stats` and `utils`. It does not
+import `reach.rate`, `reach.hydro` or `reach.io`. Domain functions
+arrive as closures.
+
+## Installation
+
+``` r
+
+# install.packages("remotes")
+remotes::install_github("JonPayneEA/reach.uq")
+```
+
+# Package index
+
+## Quantities, components and intervals
+
+- [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  : Construct an uncertain quantity
+- [`uq_shared_source()`](https://jonpaynea.github.io/reach.uq/reference/uq_shared_source.md)
+  : Add a shared uncertainty source to a quantity
+- [`uq_subset()`](https://jonpaynea.github.io/reach.uq/reference/uq_subset.md)
+  : Select elements of an uncertain series
+- [`uq_combine()`](https://jonpaynea.github.io/reach.uq/reference/uq_combine.md)
+  : Join quantities into one joint vector
+- [`uq_convert()`](https://jonpaynea.github.io/reach.uq/reference/uq_convert.md)
+  : Convert units or shift a quantity by constants
+- [`uq_component()`](https://jonpaynea.github.io/reach.uq/reference/uq_component.md)
+  : An individual uncertainty component
+- [`uq_budget()`](https://jonpaynea.github.io/reach.uq/reference/uq_budget.md)
+  : A collection of uncertainty components
+- [`uq_from_budget()`](https://jonpaynea.github.io/reach.uq/reference/uq_from_budget.md)
+  : Turn an uncertainty budget into a quantity
+- [`uq_interval()`](https://jonpaynea.github.io/reach.uq/reference/uq_interval.md)
+  : An interval that keeps its meaning
+- [`uq_empirical()`](https://jonpaynea.github.io/reach.uq/reference/uq_empirical.md)
+  : A scalar quantity from a set of draws
+
+## Evaluation of standard uncertainty
+
+- [`uq_type_a()`](https://jonpaynea.github.io/reach.uq/reference/uq_type_a.md)
+  : Type A evaluation from repeated observations
+- [`uq_type_b()`](https://jonpaynea.github.io/reach.uq/reference/uq_type_b.md)
+  : Type B standard uncertainty from an interval half-width
+- [`uq_resolution()`](https://jonpaynea.github.io/reach.uq/reference/uq_resolution.md)
+  : Standard uncertainty from instrument resolution
+- [`uq_lognormal_params()`](https://jonpaynea.github.io/reach.uq/reference/uq_lognormal_params.md)
+  : Lognormal parameters, with the central tendency stated
+
+## Covariance and dependence
+
+- [`uq_cov_validate()`](https://jonpaynea.github.io/reach.uq/reference/uq_cov_validate.md)
+  : Validate a covariance or correlation matrix
+- [`uq_cov_from_cor()`](https://jonpaynea.github.io/reach.uq/reference/uq_cov_from_cor.md)
+  : Build a covariance matrix from standard uncertainties and
+  correlation
+- [`uq_covariance()`](https://jonpaynea.github.io/reach.uq/reference/uq_covariance.md)
+  : Dense covariance between uncertain quantities
+- [`uq_correlated()`](https://jonpaynea.github.io/reach.uq/reference/uq_correlated.md)
+  : Temporal or spatial dependence in low-rank form
+- [`uq_correlate()`](https://jonpaynea.github.io/reach.uq/reference/uq_correlate.md)
+  : Impose a correlation between two quantities
+
+## Results
+
+- [`uq_result`](https://jonpaynea.github.io/reach.uq/reference/uq_result.md)
+  [`uq_result-class`](https://jonpaynea.github.io/reach.uq/reference/uq_result.md)
+  : The result of a stochastic propagation
+
+## Propagation
+
+- [`uq_propagate()`](https://jonpaynea.github.io/reach.uq/reference/uq_propagate.md)
+  : Propagate uncertainty through a function
+- [`uq_sum()`](https://jonpaynea.github.io/reach.uq/reference/uq_arithmetic.md)
+  [`uq_difference()`](https://jonpaynea.github.io/reach.uq/reference/uq_arithmetic.md)
+  [`uq_product()`](https://jonpaynea.github.io/reach.uq/reference/uq_arithmetic.md)
+  [`uq_ratio()`](https://jonpaynea.github.io/reach.uq/reference/uq_arithmetic.md)
+  : Sum, difference, product and ratio of uncertain quantities
+- [`uq_weighted_sum()`](https://jonpaynea.github.io/reach.uq/reference/uq_weighted_sum.md)
+  : Weighted sum of uncertain elements
+- [`uq_integrate()`](https://jonpaynea.github.io/reach.uq/reference/uq_integrate.md)
+  : Integrate an uncertain series over time
+- [`uq_water_balance()`](https://jonpaynea.github.io/reach.uq/reference/uq_water_balance.md)
+  [`uq_standardised()`](https://jonpaynea.github.io/reach.uq/reference/uq_water_balance.md)
+  : Water-balance residual and its standardised diagnostic
+
+## Stochastic methods
+
+- [`uq_sample()`](https://jonpaynea.github.io/reach.uq/reference/uq_sample.md)
+  : Draw coherent realisations of uncertain quantities
+- [`uq_monte_carlo()`](https://jonpaynea.github.io/reach.uq/reference/uq_monte_carlo.md)
+  : Monte Carlo propagation of uncertainty
+- [`uq_convergence()`](https://jonpaynea.github.io/reach.uq/reference/uq_convergence.md)
+  : Monte Carlo sampling error
+- [`uq_bootstrap()`](https://jonpaynea.github.io/reach.uq/reference/uq_bootstrap.md)
+  : Bootstrap uncertainty of a statistic
+
+## Measurement models
+
+- [`uq_stage()`](https://jonpaynea.github.io/reach.uq/reference/uq_stage.md)
+  : Stage measurement uncertainty
+- [`uq_rainfall()`](https://jonpaynea.github.io/reach.uq/reference/uq_rainfall.md)
+  : Rainfall measurement uncertainty
+- [`uq_rainfall_undercatch()`](https://jonpaynea.github.io/reach.uq/reference/uq_rainfall_undercatch.md)
+  : Undercatch correction with uncertainty
+- [`uq_instrument_profile()`](https://jonpaynea.github.io/reach.uq/reference/uq_instrument_profile.md)
+  : Instrument uncertainty profile
+- [`uq_read_profile()`](https://jonpaynea.github.io/reach.uq/reference/uq_read_profile.md)
+  : Read an instrument profile from YAML
+
+## Rating residual statistics
+
+- [`uq_log_residual_statistics()`](https://jonpaynea.github.io/reach.uq/reference/uq_log_residual_statistics.md)
+  : Logarithmic residual statistics for a rating
+- [`uq_see()`](https://jonpaynea.github.io/reach.uq/reference/uq_see.md)
+  [`uq_fse()`](https://jonpaynea.github.io/reach.uq/reference/uq_see.md)
+  [`uq_smr()`](https://jonpaynea.github.io/reach.uq/reference/uq_see.md)
+  : Standard error of the log residuals, factor and mean-relationship
+  error
+- [`uq_log_interval()`](https://jonpaynea.github.io/reach.uq/reference/uq_log_interval.md)
+  : Multiplicative interval from a log-scale uncertainty
+
+## Summaries, provenance and validation
+
+- [`uq_standard()`](https://jonpaynea.github.io/reach.uq/reference/uq_standard.md)
+  : Standard uncertainty
+- [`uq_expanded()`](https://jonpaynea.github.io/reach.uq/reference/uq_expanded.md)
+  : Expanded uncertainty interval
+- [`uq_bounds()`](https://jonpaynea.github.io/reach.uq/reference/uq_bounds.md)
+  : Interval from a propagation result or quantity
+- [`uq_components()`](https://jonpaynea.github.io/reach.uq/reference/uq_components.md)
+  : Uncertainty contributions by source
+- [`uq_summary()`](https://jonpaynea.github.io/reach.uq/reference/uq_summary.md)
+  : Summarise a quantity or result
+- [`uq_provenance()`](https://jonpaynea.github.io/reach.uq/reference/uq_provenance.md)
+  : Provenance of a quantity or result
+- [`uq_to_tables()`](https://jonpaynea.github.io/reach.uq/reference/uq_to_tables.md)
+  [`uq_from_tables()`](https://jonpaynea.github.io/reach.uq/reference/uq_to_tables.md)
+  : Normalised persistence representation
+- [`uq_validate()`](https://jonpaynea.github.io/reach.uq/reference/uq_validate.md)
+  : Validate an uncertain quantity
+
+# Articles
+
+### Guides
+
+- [User guide and
+  mathematics](https://jonpaynea.github.io/reach.uq/articles/user-guide.md):
+- [Introduction to
+  reach.uq](https://jonpaynea.github.io/reach.uq/articles/introduction.md):
+- [Stage, rating and discharge
+  uncertainty](https://jonpaynea.github.io/reach.uq/articles/rating-uncertainty.md):
+- [Using reach.uq from the flode
+  packages](https://jonpaynea.github.io/reach.uq/articles/flode-integration.md):
