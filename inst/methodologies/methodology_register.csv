@@ -1,0 +1,24 @@
+method_id,method,function,source_of_equation,implementation_status,verification,notes
+M01,Linear combination with shared sources,uq_weighted_sum;uq_sum;uq_difference,Supplied specification,implemented,analytical cases A-D,exact cancellation by source name
+M02,Product and ratio first order,uq_product;uq_ratio,Supplied specification,implemented,analytical cases,denominator warning
+M03,Non-linear propagation by Jacobian,uq_propagate,Supplied specification,implemented,case E analytical and numerical,Gaussian-linearised
+M04,Integration over time,uq_integrate,Supplied specification,implemented,closed form on 350000 steps,rectangular and trapezoid
+M05,Kernel correlated errors,uq_correlated,Supplied specification,implemented,variance and eigen tests,dense eigen max_n 5000
+M06,Covariance validation,uq_cov_validate,Supplied specification,implemented,invalid-matrix tests,never repairs
+M07,Monte Carlo per-source streams,uq_monte_carlo;uq_sample,Supplied specification,implemented,reproducibility and moment tests,Gaussian copula
+M08,Monte Carlo convergence,uq_convergence,Supplied specification,implemented,tests,standard errors of mean and sd
+M09,Type A evaluation,uq_type_a,GUM-form equation,implemented,hand calculation,autocorrelation warning
+M10,Type B evaluation,uq_type_b;uq_resolution,GUM-form equation,implemented,hand calculation,distribution must be stated
+M11,Log residual statistics,uq_log_residual_statistics;uq_see;uq_fse;uq_smr,Supplied specification,implemented,hand calculation,not compared with UKCEH
+M12,Log interval,uq_log_interval,Supplied specification,implemented,hand calculation,kind required
+M13,Bootstrap iid group moving block,uq_bootstrap,Supplied specification,implemented,tests,type required; parametric not implemented
+M14,Stage uncertainty budget,uq_stage;uq_from_budget,Supplied specification,implemented,tests,no magnitudes supplied
+M15,Rainfall undercatch,uq_rainfall_undercatch;uq_rainfall,Supplied specification,implemented,tests,no magnitudes supplied
+M16,Interval semantics,uq_interval,Supplied specification,implemented,tests,coverage NA unless claimed
+M17,Provenance tables,uq_provenance;uq_to_tables;uq_from_tables,Design,implemented,round-trip tests,not linked to reach.io register
+M18,UKCEH rating FSE,none,UKCEH code,blocked,not performed,source absent
+M19,UKCEH rainfall uncertainty,none,UKCEH code,blocked,not performed,source absent
+M20,UKCEH pooling group uncertainty,none,UKCEH code,blocked,not performed,source absent
+M21,Morris and Sobol sensitivity,none,reach.hydro pdm_sensitivity,not implemented,n/a,use existing
+M22,Parametric bootstrap,none,none supplied,not implemented,n/a,
+M23,Radar and PE uncertainty,none,none supplied,not implemented,n/a,

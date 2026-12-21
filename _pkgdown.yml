@@ -1,0 +1,23 @@
+url: https://jonpaynea.github.io/reach.uq/
+template:
+  bootstrap: 5
+  math-rendering: mathjax
+reference:
+  - title: Quantities, components and intervals
+    contents: [uq_quantity, uq_shared_source, uq_subset, uq_combine, uq_convert, uq_component, uq_budget, uq_from_budget, uq_interval, uq_empirical]
+  - title: Evaluation of standard uncertainty
+    contents: [uq_type_a, uq_type_b, uq_resolution, uq_lognormal_params]
+  - title: Covariance and dependence
+    contents: [uq_cov_validate, uq_cov_from_cor, uq_covariance, uq_correlated, uq_correlate]
+  - title: Results
+    contents: [uq_result]
+  - title: Propagation
+    contents: [uq_propagate, uq_arithmetic, uq_weighted_sum, uq_integrate, uq_water_balance]
+  - title: Stochastic methods
+    contents: [uq_sample, uq_monte_carlo, uq_convergence, uq_bootstrap]
+  - title: Measurement models
+    contents: [uq_stage, uq_rainfall, uq_rainfall_undercatch, uq_instrument_profile, uq_read_profile]
+  - title: Rating residual statistics
+    contents: [uq_log_residual_statistics, uq_see, uq_log_interval]
+  - title: Summaries, provenance and validation
+    contents: [uq_standard, uq_expanded, uq_bounds, uq_components, uq_summary, uq_provenance, uq_to_tables, uq_validate]

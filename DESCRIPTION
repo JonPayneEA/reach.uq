@@ -1,0 +1,38 @@
+Package: reach.uq
+Title: Uncertainty Quantification for the Flode Ecosystem
+Version: 0.0.0.9000
+Authors@R: person("Forecasting and Warning Team",
+    email = "forecasting@environment-agency.gov.uk",
+    role = c("aut", "cre", "cph"))
+Description: Represents measurement and statistical-estimation uncertainty and
+    propagates it through user-supplied physical relationships. Quantities carry
+    named uncertainty sources, so uncertainty that is shared between quantities
+    (a gauge-zero error, a rating parameter, a persistent rainfall undercatch)
+    stays shared when the quantities are combined. Provides uncertainty
+    budgets, Type A and Type B evaluation, covariance validation and low-rank
+    covariance representation, first-order (Jacobian) propagation, Monte Carlo
+    propagation with reproducible per-source random streams, weighted sums and
+    time integrals, bootstrap resampling, and explicit interval semantics. The
+    equations follow the GUM family (JCGM 100:2008, JCGM 101:2008, JCGM
+    102:2011) but the package does not claim compliance with any standard.
+    Domain relationships, such as rating curves, belong to the domain packages.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
+Depends:
+    R (>= 4.1.0)
+Imports:
+    S7 (>= 0.2.0),
+    cli (>= 3.6.0),
+    stats,
+    utils
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    yaml
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+URL: https://github.com/JonPayneEA/reach.uq
+BugReports: https://github.com/JonPayneEA/reach.uq/issues

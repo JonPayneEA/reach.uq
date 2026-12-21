@@ -1,0 +1,9 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^documentation$
+^validation$
+^integration$
+^LICENSE\.md$
+^\.github$
+^_pkgdown\.yml$
+^inst/benchmarks/run_benchmarks\.R$

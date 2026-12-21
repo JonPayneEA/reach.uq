@@ -1,0 +1,19 @@
+# Illustrative profile. It states which components need evidence.
+# It contains no uncertainty values: none has been assessed.
+profile_id: example_pressure_transducer
+profile_version: 0.1.0
+instrument_type: pressure_transducer
+status: illustrative
+applicability:
+  quantity: stage
+  units: m
+components:
+  - component_id: instrument_accuracy
+    source_id: instrument_specification
+    distribution: unspecified
+    evidence_status: required
+  - component_id: gauge_datum
+    source_id: gauge_zero_assessment
+    dependence: shared_within_applicability_period
+    dependence_group: gauge_zero
+    evidence_status: required
