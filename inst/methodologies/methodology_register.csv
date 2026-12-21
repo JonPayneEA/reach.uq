@@ -22,3 +22,4 @@ M20,UKCEH pooling group uncertainty,none,UKCEH code,blocked,not performed,source
 M21,Morris and Sobol sensitivity,none,reach.hydro pdm_sensitivity,not implemented,n/a,use existing
 M22,Parametric bootstrap,none,none supplied,not implemented,n/a,
 M23,Radar and PE uncertainty,none,none supplied,not implemented,n/a,
+M24,Refit-and-resample bands with shared group error and variant range,uq_refit_bands;uq_range_variants,Moved from reach.rate rating_uncertainty (design/E2_separated_uncertainty.md); equations in the Rd pages,implemented,tests/testthat/test-refit.R; bitwise agreement with the reach.rate original checked once,sampling and shared draws are independent; structure is a range not an interval

@@ -14,7 +14,7 @@ reference:
   - title: Propagation
     contents: [uq_propagate, uq_arithmetic, uq_weighted_sum, uq_integrate, uq_water_balance]
   - title: Stochastic methods
-    contents: [uq_sample, uq_monte_carlo, uq_convergence, uq_bootstrap]
+    contents: [uq_sample, uq_monte_carlo, uq_convergence, uq_bootstrap, uq_refit_bands, uq_range_variants]
   - title: Measurement models
     contents: [uq_stage, uq_rainfall, uq_rainfall_undercatch, uq_instrument_profile, uq_read_profile]
   - title: Rating residual statistics
