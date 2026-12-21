@@ -1,6 +1,8 @@
 # reach.rate integration
 
-**Status: specification only. Nothing in reach.rate was changed.**
+**Status: the resampling engine of `rating_uncertainty()` now runs in reach.uq. The rest is specification only.**
+
+On branch `claude/wonderful-gates-ro7zhz` of reach.rate, `rating_uncertainty()` calls `uq_refit_bands()` for the draws, the shared gauging-error factor and the quantile bands, and `uq_range_variants()` for the structural range. The refit stays in reach.rate and is passed in as a function. With a fixed seed the bands are identical to the previous release (one group and three groups checked), and reach.rate's full suite passes (4204 expectations, 0 failed, 1 skipped). reach.rate now imports reach.uq. The `FlodeUncertainty` class, the evidence checks and the structure variants stay in reach.rate, because they need its rating classes. The parameter-covariance question below (G-05, G-06) is still open.
 
 ## What reach.rate already has
 
