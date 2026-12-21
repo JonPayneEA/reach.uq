@@ -24,5 +24,7 @@ reference:
 articles:
   - title: Guides
     contents: [user-guide, methods-gallery, introduction, rating-uncertainty, flode-integration]
+  - title: By variable, with real data
+    contents: [rainfall, level, flow, ratings]
 news:
   cran_dates: false

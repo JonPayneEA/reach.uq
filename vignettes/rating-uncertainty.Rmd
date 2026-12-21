@@ -12,6 +12,12 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(reach.uq)
 ```
 
+> **In plain English.** A flow record is only as good as the curve that turns
+> level into flow. This page shows the pattern for passing any such curve to the
+> package, so that doubt about the level and doubt about the curve both reach the
+> flow. It uses invented numbers. For a real month of data, see
+> `vignette("ratings")`.
+
 The rating relationship belongs to `reach.rate`. Here a closure stands in for
 it. The pattern is the same for any domain function: pass it to
 `uq_propagate()`.
