@@ -81,6 +81,10 @@
   : Monte Carlo sampling error
 - [`uq_bootstrap()`](https://jonpaynea.github.io/reach.uq/reference/uq_bootstrap.md)
   : Bootstrap uncertainty of a statistic
+- [`uq_refit_bands()`](https://jonpaynea.github.io/reach.uq/reference/uq_refit_bands.md)
+  : Bands for a refitted curve, by resampling and shared error
+- [`uq_range_variants()`](https://jonpaynea.github.io/reach.uq/reference/uq_range_variants.md)
+  : The range of a set of alternative curves
 
 ## Measurement models
 
