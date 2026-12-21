@@ -18,7 +18,7 @@ uq_from_tables(tables)
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - tables:
 
@@ -40,10 +40,18 @@ uq_from_tables(tables)
 
 - `independent`: long: `element`, `source`, `amplitude`.
 
+- `limitations`: `limitation`, one row each.
+
+- `marginal`: `value`, the sorted draws of an empirical quantity.
+
 - `meta`: quantity-level fields.
 
-`uq_from_tables()` rebuilds the quantity exactly. The original
-observation records of the data store are never modified.
+`uq_from_tables()` rebuilds the estimate, the uncertainty, every source,
+the marginal distribution and the limitations. The free-form provenance
+list and the budget components have no table: store
+[`uq_provenance()`](https://jonpayneea.github.io/reach.uq/reference/uq_provenance.md)
+beside these if you need them. The original observation records of the
+data store are never modified.
 
 ## Examples
 

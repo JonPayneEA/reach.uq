@@ -6,7 +6,7 @@ add exactly with no cross terms: \\\mathrm{Var}(x_i) = \sum_k
 L\_{ik}^2 + \sum a_i^2\\. (Where the inputs were defined with a
 covariance matrix, that matrix is factorised into sources
 `"<id>:corr<k>"` and the cross terms are inside those factors.) For
-[`uq_budget()`](https://jonpaynea.github.io/reach.uq/reference/uq_budget.md)
+[`uq_budget()`](https://jonpayneea.github.io/reach.uq/reference/uq_budget.md)
 objects, returns the component table.
 
 ## Usage
@@ -20,9 +20,9 @@ uq_components(x, element = NULL)
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
   or
-  [`uq_budget()`](https://jonpaynea.github.io/reach.uq/reference/uq_budget.md).
+  [`uq_budget()`](https://jonpayneea.github.io/reach.uq/reference/uq_budget.md).
 
 - element:
 
@@ -36,7 +36,7 @@ A data frame with `source`, `variance`, `standard`, `share`.
 
 A source identifier is the key to attribution after propagation: an
 output of
-[`uq_propagate()`](https://jonpaynea.github.io/reach.uq/reference/uq_propagate.md)
+[`uq_propagate()`](https://jonpayneea.github.io/reach.uq/reference/uq_propagate.md)
 still names the stage, rating and datum sources that produced it.
 
 ## Examples

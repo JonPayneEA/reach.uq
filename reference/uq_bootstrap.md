@@ -67,7 +67,7 @@ and `sd` come from the resamples (`sd` is \\SE\_{boot}\\), and
 ## Details
 
 The percentile interval returned by
-[`uq_bounds()`](https://jonpaynea.github.io/reach.uq/reference/uq_bounds.md)
+[`uq_bounds()`](https://jonpayneea.github.io/reach.uq/reference/uq_bounds.md)
 is a bootstrap *quantile interval*. Whether it is a confidence interval
 depends on the bias and skewness of \\T^\*\\, and it is not labelled as
 one.
@@ -80,5 +80,5 @@ x <- rnorm(60)
 r <- uq_bootstrap(x, mean, type = "iid", B = 500, seed = 3)
 c(boot = r@sd, analytic = sd(x) / sqrt(60))
 #>      boot  analytic 
-#> 0.1140604 0.1104018 
+#> 0.1029371 0.1104018 
 ```

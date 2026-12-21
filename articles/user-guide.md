@@ -131,7 +131,7 @@ c(independent = uq_standard(uq_weighted_sum(independent, rep(1, 100))),
 \\\mathrm{Var}\\\left(\frac{a}{b}\right) \approx \frac{u_a^2}{b^2} +
 \frac{a^2 u_b^2}{b^4} - \frac{2a\\\rho\\ u_a u_b}{b^3}\\
 
-[`uq_ratio()`](https://jonpaynea.github.io/reach.uq/reference/uq_arithmetic.md)
+[`uq_ratio()`](https://jonpayneea.github.io/reach.uq/reference/uq_arithmetic.md)
 warns when the denominator lies within `denominator_k` standard
 uncertainties of zero. First-order results fail there. Use Monte Carlo.
 
@@ -164,13 +164,13 @@ r <- uq_monte_carlo(h, function(h) 10 * h^2, n = 5000, seed = 42)
 r
 #> <uq_result> mc009  method: monte_carlo  outputs: 1
 #>   realisations: 5000 requested, 5000 valid, 0 invalid
-#>   mean: 39.996
-#>   sd:   0.39648
+#>   mean: 39.995
+#>   sd:   0.40572
 #>   seed: 42  batch size: 1000  samples kept: yes
 uq_bounds(r, level = 0.9)
 #> <uq_interval> quantile  n = 1  [units not set]
-#>   lower: 39.339
-#>   upper: 40.652
+#>   lower: 39.321
+#>   upper: 40.675
 #>   level: 0.9   k: -
 #>   basis: central quantile interval of 5000 realisations (type 7 quantiles); interpretation not asserted beyond the sampling model
 ```
@@ -185,7 +185,7 @@ and excluded.
 
 Marginals other than normal use a Gaussian copula: a score \\z\\ maps to
 \\F^{-1}(\Phi(z))\\. Use
-[`uq_convergence()`](https://jonpaynea.github.io/reach.uq/reference/uq_convergence.md)
+[`uq_convergence()`](https://jonpayneea.github.io/reach.uq/reference/uq_convergence.md)
 to check that \\N\\ is large enough.
 
 ## 7. Time series
@@ -201,7 +201,7 @@ A ten-year, 15-minute series integrates in about 2 seconds
 need about 984 GB.
 
 For errors correlated in time or space,
-[`uq_correlated()`](https://jonpaynea.github.io/reach.uq/reference/uq_correlated.md)
+[`uq_correlated()`](https://jonpayneea.github.io/reach.uq/reference/uq_correlated.md)
 uses
 
 \\R\_{ij} = \exp\\\left(-\frac{d\_{ij}}{\ell}\right) \\\text{or}\\
@@ -276,7 +276,7 @@ normal quantity with ample degrees of freedom.
     `uq_stage` and `share_id` in `uq_from_budget` to share on purpose.
 3.  A source id ending in `::` followed by digits is reserved.
 4.  The package never repairs a covariance matrix.
-    [`uq_cov_validate()`](https://jonpaynea.github.io/reach.uq/reference/uq_cov_validate.md)
+    [`uq_cov_validate()`](https://jonpayneea.github.io/reach.uq/reference/uq_cov_validate.md)
     reports.
 5.  The package ships no instrument, datum or undercatch values. Every
     magnitude is yours to justify.

@@ -5,11 +5,11 @@
 > such curve to the package, so that doubt about the level and doubt
 > about the curve both reach the flow. It uses invented numbers. For a
 > real month of data, see
-> [`vignette("ratings")`](https://jonpaynea.github.io/reach.uq/articles/ratings.md).
+> [`vignette("ratings")`](https://jonpayneea.github.io/reach.uq/articles/ratings.md).
 
 The rating relationship belongs to `reach.rate`. Here a closure stands
 in for it. The pattern is the same for any domain function: pass it to
-[`uq_propagate()`](https://jonpaynea.github.io/reach.uq/reference/uq_propagate.md).
+[`uq_propagate()`](https://jonpayneea.github.io/reach.uq/reference/uq_propagate.md).
 
 All uncertainty values below are **invented for illustration**. They are
 not evidence about any gauge or instrument.
@@ -153,5 +153,5 @@ hb <- uq_quantity(2.001, u = 0.01, id = "h_boundary")
 c(first_order = uq_standard(uq_propagate(hb, step_rating)),
   monte_carlo = uq_monte_carlo(hb, step_rating, n = 20000, seed = 1)@sd)
 #> first_order monte_carlo 
-#>     0.10000     2.07525
+#>     0.10000     2.07312
 ```

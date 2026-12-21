@@ -83,9 +83,14 @@ this is the schema:</p>
 <li><p><code>sources</code>: one row per source: <code>source</code>, <code>kind</code>.</p></li>
 <li><p><code>loadings</code>: long, sparse: <code>element</code>, <code>source</code>, <code>value</code> (non-zero only).</p></li>
 <li><p><code>independent</code>: long: <code>element</code>, <code>source</code>, <code>amplitude</code>.</p></li>
+<li><p><code>limitations</code>: <code>limitation</code>, one row each.</p></li>
+<li><p><code>marginal</code>: <code>value</code>, the sorted draws of an empirical quantity.</p></li>
 <li><p><code>meta</code>: quantity-level fields.</p></li>
-</ul><p><code>uq_from_tables()</code> rebuilds the quantity exactly. The original observation
-records of the data store are never modified.</p>
+</ul><p><code>uq_from_tables()</code> rebuilds the estimate, the uncertainty, every source, the
+marginal distribution and the limitations. The free-form provenance list and
+the budget components have no table: store <code><a href="uq_provenance.html">uq_provenance()</a></code> beside these if
+you need them. The original observation records of the data store are never
+modified.</p>
     </div>
 
     <div class="section level2">

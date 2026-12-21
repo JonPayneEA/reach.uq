@@ -5,9 +5,9 @@ assessed and how they depend on one another. It is a version-controlled
 description of *what must be known*, not a store of defaults. **No
 standard uncertainty is ever filled in for you.** A component with
 `standard_uncertainty = NA` is reported as unassessed by
-[`uq_stage()`](https://jonpaynea.github.io/reach.uq/reference/uq_stage.md)
+[`uq_stage()`](https://jonpayneea.github.io/reach.uq/reference/uq_stage.md)
 and
-[`uq_rainfall()`](https://jonpaynea.github.io/reach.uq/reference/uq_rainfall.md).
+[`uq_rainfall()`](https://jonpayneea.github.io/reach.uq/reference/uq_rainfall.md).
 
 ## Usage
 
@@ -35,7 +35,7 @@ uq_instrument_profile(
 - components:
 
   A list of
-  [`uq_component()`](https://jonpaynea.github.io/reach.uq/reference/uq_component.md)
+  [`uq_component()`](https://jonpayneea.github.io/reach.uq/reference/uq_component.md)
   objects.
 
 - status:

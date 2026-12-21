@@ -199,7 +199,7 @@ constant multiplier on every reading, and a constant multiplier cancels
 completely in a ratio. A real rating error is not constant. It changes
 with stage, so the large and small parts of a flood are affected
 differently and the cancellation is only partial.
-[`vignette("ratings")`](https://jonpaynea.github.io/reach.uq/articles/ratings.md)
+[`vignette("ratings")`](https://jonpayneea.github.io/reach.uq/articles/ratings.md)
 shows that case with a fitted rating. The independent assumption gives a
 small but non-zero uncertainty, because each flood is the sum of many
 readings.
@@ -210,5 +210,5 @@ A flow reading has more doubt than a single relative percentage. The
 rating curve may be extrapolated at the top end, where flood flows are
 rarely gauged. The curve may drift with the channel. The package does
 not invent these. They need evidence about the rating, and
-[`vignette("ratings")`](https://jonpaynea.github.io/reach.uq/articles/ratings.md)
+[`vignette("ratings")`](https://jonpayneea.github.io/reach.uq/articles/ratings.md)
 shows how a rating’s parameters carry uncertainty.

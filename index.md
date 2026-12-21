@@ -68,7 +68,7 @@ every total. Naming the calibration source as shared across the three
 gauges raises the uncertainty of their mean from 2.7 mm to 4.7 mm.
 
 The example also exposed a limitation.
-[`uq_rainfall()`](https://jonpaynea.github.io/reach.uq/reference/uq_rainfall.md)
+[`uq_rainfall()`](https://jonpayneea.github.io/reach.uq/reference/uq_rainfall.md)
 treats the resolution term as independent noise at every step. For a
 tipping bucket that overstates the accumulated resolution uncertainty.
 See `validation/rain_gauge_example.md` and limitation 15 in
@@ -100,7 +100,7 @@ first-order band
 
 ### Correlated error through time
 
-[`uq_correlated()`](https://jonpaynea.github.io/reach.uq/reference/uq_correlated.md)
+[`uq_correlated()`](https://jonpayneea.github.io/reach.uq/reference/uq_correlated.md)
 builds temporal or spatial dependence from a kernel while keeping
 marginal variances exact.
 
@@ -110,15 +110,15 @@ error](reference/figures/correlated-errors.png)
 Six realisations of exponentially correlated error
 
 For the equations behind each of these, see the user guide:
-[`vignette("user-guide")`](https://jonpaynea.github.io/reach.uq/articles/user-guide.md).
-[`vignette("methods-gallery")`](https://jonpaynea.github.io/reach.uq/articles/methods-gallery.md)
+[`vignette("user-guide")`](https://jonpayneea.github.io/reach.uq/articles/user-guide.md).
+[`vignette("methods-gallery")`](https://jonpayneea.github.io/reach.uq/articles/methods-gallery.md)
 has one worked example with a figure for each method. The real-data
 articles cover
-[`vignette("rainfall")`](https://jonpaynea.github.io/reach.uq/articles/rainfall.md),
-[`vignette("level")`](https://jonpaynea.github.io/reach.uq/articles/level.md),
-[`vignette("flow")`](https://jonpaynea.github.io/reach.uq/articles/flow.md)
+[`vignette("rainfall")`](https://jonpayneea.github.io/reach.uq/articles/rainfall.md),
+[`vignette("level")`](https://jonpayneea.github.io/reach.uq/articles/level.md),
+[`vignette("flow")`](https://jonpayneea.github.io/reach.uq/articles/flow.md)
 and
-[`vignette("ratings")`](https://jonpaynea.github.io/reach.uq/articles/ratings.md).
+[`vignette("ratings")`](https://jonpayneea.github.io/reach.uq/articles/ratings.md).
 
 ## What it provides
 

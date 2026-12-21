@@ -26,7 +26,7 @@ uq_weighted_sum(
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
   of length `n`.
 
 - w:
@@ -65,7 +65,7 @@ A matrix `w` (one row per output) returns several outputs at once with
 their joint covariance intact, for example a peak and a baseline taken
 from one series. Weights are fixed. If weights are uncertain, treat them
 as extra uncertain inputs and use
-[`uq_propagate()`](https://jonpaynea.github.io/reach.uq/reference/uq_propagate.md).
+[`uq_propagate()`](https://jonpayneea.github.io/reach.uq/reference/uq_propagate.md).
 
 ## Examples
 

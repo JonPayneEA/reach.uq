@@ -57,9 +57,9 @@ h <- uq_quantity(2, u = 0.01, id = "h")
 r <- uq_monte_carlo(h, function(h) 10 * h^2, n = 4000, seed = 1, batch_size = 500)
 uq_convergence(r, threshold = 40.5)
 #>   element n_valid     mean        sd     se_mean       se_sd converged       q5
-#> 1       1    4000 40.00343 0.3969992 0.006277109 0.004439141     FALSE 39.35808
-#>        se_q5      q50      se_q50      q95     se_q95 p_exceed se_p_exceed
-#> 1 0.01078521 39.99854 0.005621378 40.66717 0.01763787  0.10675  0.00488248
+#> 1       1    4000 39.99672 0.3974388 0.006284059 0.004444056     FALSE 39.35444
+#>        se_q5     q50      se_q50      q95      se_q95 p_exceed se_p_exceed
+#> 1 0.01611948 39.9939 0.009085799 40.64583 0.007597159  0.10025 0.004748682
 #>   rel_se_p_exceed
-#> 1      0.04573752
+#> 1       0.0473684
 ```

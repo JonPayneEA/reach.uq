@@ -21,7 +21,7 @@ uq_shared_source(x, source_id, u, groups = NULL, relative = FALSE)
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - source_id:
 

@@ -35,8 +35,8 @@ uq_stage(
 - profile:
 
   A `uq_profile`
-  ([`uq_instrument_profile()`](https://jonpaynea.github.io/reach.uq/reference/uq_instrument_profile.md),
-  [`uq_read_profile()`](https://jonpaynea.github.io/reach.uq/reference/uq_read_profile.md)).
+  ([`uq_instrument_profile()`](https://jonpayneea.github.io/reach.uq/reference/uq_instrument_profile.md),
+  [`uq_read_profile()`](https://jonpayneea.github.io/reach.uq/reference/uq_read_profile.md)).
 
 - id:
 

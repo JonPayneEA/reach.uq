@@ -10,7 +10,7 @@
 One example and one figure per method. Every number plotted is computed
 by the package. Inputs are illustrative and are not measurements of any
 real gauge. The equations are in
-[`vignette("user-guide")`](https://jonpaynea.github.io/reach.uq/articles/user-guide.md).
+[`vignette("user-guide")`](https://jonpayneea.github.io/reach.uq/articles/user-guide.md).
 
 ## 1. Type B evaluation: stating the distribution
 
@@ -258,7 +258,7 @@ legend("topleft", c("one shared source", "independent each step"), col = c(rust,
 
 ![](methods-gallery_files/figure-html/integrate-1.png)
 
-[`uq_integrate()`](https://jonpaynea.github.io/reach.uq/reference/uq_integrate.md)
+[`uq_integrate()`](https://jonpayneea.github.io/reach.uq/reference/uq_integrate.md)
 does the full-series integral directly.
 
 ``` r
@@ -369,7 +369,7 @@ legend("bottomright", c("running sd", "first-order value 0.4"), col = c(teal, gr
 
 uq_convergence(r)[, c("n_valid", "mean", "sd", "se_mean", "se_sd")]
 #>   n_valid     mean        sd     se_mean       se_sd
-#> 1   20000 39.99802 0.3989122 0.002820735 0.001994611
+#> 1   20000 40.00245 0.4004419 0.002831552 0.002002259
 ```
 
 ## 14. Non-Gaussian input: an empirical quantity
@@ -407,7 +407,7 @@ b_iid <- uq_bootstrap(x, mean, type = "iid", B = 1500, seed = 1)
 b_blk <- uq_bootstrap(x, mean, type = "moving_block", block_length = 25, B = 1500, seed = 1)
 c(iid = b_iid@sd, moving_block = b_blk@sd)
 #>          iid moving_block 
-#>   0.07713253   0.20193388
+#>   0.07422464   0.19834093
 op()
 rg <- range(c(b_iid@samples, b_blk@samples))
 hist(b_blk@samples[, 1], breaks = 40, xlim = rg, freq = FALSE, col = tint(rust, 0.45), border = NA,
@@ -493,7 +493,7 @@ tab <- data.frame(interval = names(iv), lower = sapply(iv, function(i) i@lower),
 tab
 #>                                                    interval    lower    upper
 #> expanded, k = 2 (first order) expanded, k = 2 (first order) 39.20000 40.80000
-#> 90% quantile (Monte Carlo)       90% quantile (Monte Carlo) 39.35371 40.65733
+#> 90% quantile (Monte Carlo)       90% quantile (Monte Carlo) 39.35476 40.65581
 #> log interval, F band                   log interval, F band 39.20795 40.80805
 #>                                               type
 #> expanded, k = 2 (first order) expanded_uncertainty
@@ -516,12 +516,12 @@ draw.
 
 | Function | What it does |
 |----|----|
-| [`uq_provenance()`](https://jonpaynea.github.io/reach.uq/reference/uq_provenance.md), [`uq_to_tables()`](https://jonpaynea.github.io/reach.uq/reference/uq_to_tables.md), [`uq_from_tables()`](https://jonpaynea.github.io/reach.uq/reference/uq_to_tables.md) | Record and round-trip a quantity as normalised tables |
-| [`uq_subset()`](https://jonpaynea.github.io/reach.uq/reference/uq_subset.md), [`uq_combine()`](https://jonpaynea.github.io/reach.uq/reference/uq_combine.md), [`uq_convert()`](https://jonpaynea.github.io/reach.uq/reference/uq_convert.md) | Select, join and rescale quantities with sources intact |
-| [`uq_validate()`](https://jonpaynea.github.io/reach.uq/reference/uq_validate.md) | Check an object’s internal consistency |
-| [`uq_read_profile()`](https://jonpaynea.github.io/reach.uq/reference/uq_read_profile.md) | Read an instrument profile from YAML |
-| [`uq_lognormal_params()`](https://jonpaynea.github.io/reach.uq/reference/uq_lognormal_params.md) | Convert between lognormal parameterisations |
-| [`uq_standardised()`](https://jonpaynea.github.io/reach.uq/reference/uq_water_balance.md) | Divide by the standard uncertainty |
+| [`uq_provenance()`](https://jonpayneea.github.io/reach.uq/reference/uq_provenance.md), [`uq_to_tables()`](https://jonpayneea.github.io/reach.uq/reference/uq_to_tables.md), [`uq_from_tables()`](https://jonpayneea.github.io/reach.uq/reference/uq_to_tables.md) | Record and round-trip a quantity as normalised tables |
+| [`uq_subset()`](https://jonpayneea.github.io/reach.uq/reference/uq_subset.md), [`uq_combine()`](https://jonpayneea.github.io/reach.uq/reference/uq_combine.md), [`uq_convert()`](https://jonpayneea.github.io/reach.uq/reference/uq_convert.md) | Select, join and rescale quantities with sources intact |
+| [`uq_validate()`](https://jonpayneea.github.io/reach.uq/reference/uq_validate.md) | Check an object’s internal consistency |
+| [`uq_read_profile()`](https://jonpayneea.github.io/reach.uq/reference/uq_read_profile.md) | Read an instrument profile from YAML |
+| [`uq_lognormal_params()`](https://jonpayneea.github.io/reach.uq/reference/uq_lognormal_params.md) | Convert between lognormal parameterisations |
+| [`uq_standardised()`](https://jonpayneea.github.io/reach.uq/reference/uq_water_balance.md) | Divide by the standard uncertainty |
 
 ``` r
 

@@ -115,7 +115,7 @@ add coherently, not in quadrature.
 
 **Missing evidence.** `standard_uncertainty = NA` marks a source that
 has not been assessed. It is never read as zero.
-[`uq_from_budget()`](https://jonpaynea.github.io/reach.uq/reference/uq_from_budget.md)
+[`uq_from_budget()`](https://jonpayneea.github.io/reach.uq/reference/uq_from_budget.md)
 refuses an unassessed component unless the caller says to record it as a
 limitation.
 

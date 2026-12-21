@@ -58,7 +58,7 @@ uq_quantity(
 - distribution:
 
   Marginal distribution used by
-  [`uq_sample()`](https://jonpaynea.github.io/reach.uq/reference/uq_sample.md)
+  [`uq_sample()`](https://jonpayneea.github.io/reach.uq/reference/uq_sample.md)
   and Monte Carlo propagation: `"normal"`, `"lognormal"`, `"uniform"` or
   `"triangular"`. The mean is `estimate` and the standard deviation is
   the standard uncertainty. Dependence between elements is imposed
@@ -66,11 +66,10 @@ uq_quantity(
 
 - bounds:
 
-  Physical bounds `c(lower, upper)`. For a normal quantity, sampling
-  truncates the stated normal distribution by inverse-CDF
-  transformation, not by clipping. The sample mean then differs a little
-  from `estimate`. That effect is a property of the bounds, not an
-  error.
+  Physical bounds `c(lower, upper)`. Sampling truncates the stated
+  distribution by inverse-CDF transformation, not by clipping. The
+  sample mean then differs a little from `estimate`. That effect is a
+  property of the bounds, not an error.
 
 - bias:
 
@@ -110,7 +109,7 @@ With only `u`, the elements are independent and each carries standard
 uncertainty `u`. Give `correlation` or `covariance` to describe
 dependence between elements. Add a source shared with other quantities
 with
-[`uq_shared_source()`](https://jonpaynea.github.io/reach.uq/reference/uq_shared_source.md).
+[`uq_shared_source()`](https://jonpayneea.github.io/reach.uq/reference/uq_shared_source.md).
 
 **Identity.** Quantities that share a source identifier share the
 underlying random variable. The `id` of a quantity names its own
@@ -129,9 +128,9 @@ propagates as `NA`. It never becomes zero.
 
 ## See also
 
-[`uq_shared_source()`](https://jonpaynea.github.io/reach.uq/reference/uq_shared_source.md),
-[`uq_from_budget()`](https://jonpaynea.github.io/reach.uq/reference/uq_from_budget.md),
-[`uq_standard()`](https://jonpaynea.github.io/reach.uq/reference/uq_standard.md)
+[`uq_shared_source()`](https://jonpayneea.github.io/reach.uq/reference/uq_shared_source.md),
+[`uq_from_budget()`](https://jonpayneea.github.io/reach.uq/reference/uq_from_budget.md),
+[`uq_standard()`](https://jonpayneea.github.io/reach.uq/reference/uq_standard.md)
 
 ## Examples
 

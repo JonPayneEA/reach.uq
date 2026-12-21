@@ -90,14 +90,16 @@ outcome without aborting.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Invisibly, a list with <code>valid</code>, <code>min_eigenvalue</code>, <code>max_asymmetry</code> and
-<code>issues</code>.</p>
+    <p>Invisibly, a list with <code>valid</code>, <code>min_eigenvalue</code> and <code>max_asymmetry</code>
+(both of the matrix as supplied) and <code>issues</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Symmetry is tested as \(\max|S - S^T| \le tol \cdot \max(1, \max|S|)\). Positive
-semidefiniteness is tested on the smallest eigenvalue of the symmetrised
-matrix: \(\lambda_{min} \ge -tol \cdot \max(1, \lambda_{max})\).</p>
+    <p>The tests do not depend on the units. Symmetry and positive semidefiniteness
+are tested on the matrix scaled to a unit diagonal, \(R = D^{-1} S D^{-1}\)
+with \(D\) the standard deviations: \(\max|R - R^T| \le tol\) and
+\(\lambda_{min}(R) \ge -tol \cdot \lambda_{max}(R)\). A negative variance, or
+a zero variance with a non-zero covariance, is invalid.</p>
     </div>
 
     <div class="section level2">

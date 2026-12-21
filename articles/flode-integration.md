@@ -68,7 +68,8 @@ shared source definitions held once, apart from the observations:
 ``` r
 
 names(uq_to_tables(Q))
-#> [1] "observations" "sources"      "loadings"     "independent"  "meta"
+#> [1] "observations" "sources"      "loadings"     "independent"  "limitations" 
+#> [6] "marginal"     "meta"
 ```
 
 `reach.io` owns the observation store. The original observations are

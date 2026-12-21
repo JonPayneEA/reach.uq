@@ -118,11 +118,11 @@ than central estimates, and the relative error of \(\hat{p}\) is
 <span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="uq_monte_carlo.html">uq_monte_carlo</a></span><span class="op">(</span><span class="va">h</span>, <span class="kw">function</span><span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="fl">10</span> <span class="op">*</span> <span class="va">h</span><span class="op">^</span><span class="fl">2</span>, n <span class="op">=</span> <span class="fl">4000</span>, seed <span class="op">=</span> <span class="fl">1</span>, batch_size <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">uq_convergence</span><span class="op">(</span><span class="va">r</span>, threshold <span class="op">=</span> <span class="fl">40.5</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   element n_valid     mean        sd     se_mean       se_sd converged       q5</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1       1    4000 40.00343 0.3969992 0.006277109 0.004439141     FALSE 39.35808</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>        se_q5      q50      se_q50      q95     se_q95 p_exceed se_p_exceed</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.01078521 39.99854 0.005621378 40.66717 0.01763787  0.10675  0.00488248</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       1    4000 39.99672 0.3974388 0.006284059 0.004444056     FALSE 39.35444</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>        se_q5     q50      se_q50      q95      se_q95 p_exceed se_p_exceed</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 0.01611948 39.9939 0.009085799 40.64583 0.007597159  0.10025 0.004748682</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   rel_se_p_exceed</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1      0.04573752</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1       0.0473684</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

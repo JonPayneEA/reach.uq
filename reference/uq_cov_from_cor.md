@@ -3,7 +3,7 @@
 \$\$\Sigma = D R D\$\$ with \\D\\ the diagonal matrix of standard
 uncertainties and \\R\\ a correlation matrix. The result is validated
 with
-[`uq_cov_validate()`](https://jonpaynea.github.io/reach.uq/reference/uq_cov_validate.md).
+[`uq_cov_validate()`](https://jonpayneea.github.io/reach.uq/reference/uq_cov_validate.md).
 
 ## Usage
 

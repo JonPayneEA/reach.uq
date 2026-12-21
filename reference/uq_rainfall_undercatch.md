@@ -20,7 +20,7 @@ uq_rainfall_undercatch(p_obs, c, u_c, c_id = NULL, id = NULL)
 - p_obs:
 
   Observed rainfall, a
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - c:
 
@@ -51,7 +51,7 @@ same `c_id` for every series corrected with the same fraction.
 
 Rainfall cannot be negative. The corrected quantity has lower bound
 zero, and
-[`uq_sample()`](https://jonpaynea.github.io/reach.uq/reference/uq_sample.md)
+[`uq_sample()`](https://jonpayneea.github.io/reach.uq/reference/uq_sample.md)
 truncates by inverse-CDF transformation, not by clipping.
 
 ## Examples

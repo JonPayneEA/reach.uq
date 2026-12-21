@@ -41,6 +41,30 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.0.9000" id="reachuq-0009000">reach.uq 0.0.0.9000<a class="anchor" aria-label="anchor" href="#reachuq-0009000"></a></h2>
+<div class="section level3">
+<h3 id="corrections-december-0-0-0-9000">Corrections, December 2026<a class="anchor" aria-label="anchor" href="#corrections-december-0-0-0-9000"></a></h3>
+<p>These gave wrong uncertainties without a warning. Results that used them need recomputing.</p>
+<ul><li>A <code>covariance</code> or <code>correlation</code> with small variances (standard uncertainties of about 1e-4 or less, in the units used) lost some or all of its uncertainty. Validation also passed invalid matrices with small entries. Neither depends on units now.</li>
+<li>
+<code>x - x[i]</code>, and any ratio of a series to one of its own elements, counted the shared element twice as independent. It now cancels.</li>
+<li>
+<code><a href="../reference/uq_combine.html">uq_combine()</a></code> renumbered elements, so a joined series did not cancel against the original.</li>
+<li>Some pairs of source names, such as <code>Aa</code> and <code>BB</code>, shared random draws in Monte Carlo. <strong>Draws for a given seed have changed.</strong> A chance collision is now an error (<code>uq_error_stream</code>).</li>
+<li>
+<code><a href="../reference/uq_rainfall.html">uq_rainfall()</a></code> with nothing assessed reported zero uncertainty. It is now refused.</li>
+</ul><p>Also corrected:</p>
+<ul><li>One missing element no longer voids a Monte Carlo run: that element stays <code>NA</code>.</li>
+<li>
+<code><a href="../reference/uq_integrate.html">uq_integrate()</a></code> converts <code>Date</code> and <code>difftime</code> to seconds.</li>
+<li>Tables carry limitations and empirical draws.</li>
+<li>A source named like its quantity is a separate variable in sampling.</li>
+<li>
+<code>bounds</code> apply to uniform, triangular and lognormal quantities as well as normal ones.</li>
+<li>
+<code>uq_refit_bands(seed = )</code> leaves the caller’s random state alone.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="first-version-0-0-0-9000">First version<a class="anchor" aria-label="anchor" href="#first-version-0-0-0-9000"></a></h3>
 <p>First development version.</p>
 <ul><li>Core classes: <code>uq_quantity</code>, <code>uq_component</code>, <code>uq_budget</code>, <code>uq_interval</code>, <code>uq_result</code>.</li>
 <li>Source-tracked uncertainty: shared sources keep their identity through arithmetic, propagation, subsetting and sampling.</li>
@@ -49,7 +73,9 @@
 <li>Stage, rainfall and undercatch measurement models, instrument profiles with no default values.</li>
 <li>Log-residual rating statistics from the JCGM equations. Not a reproduction of UKCEH code.</li>
 </ul></div>
-  </main></div>
+</div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

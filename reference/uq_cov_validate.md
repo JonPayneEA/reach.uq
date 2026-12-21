@@ -39,15 +39,17 @@ uq_cov_validate(
 
 ## Value
 
-Invisibly, a list with `valid`, `min_eigenvalue`, `max_asymmetry` and
-`issues`.
+Invisibly, a list with `valid`, `min_eigenvalue` and `max_asymmetry`
+(both of the matrix as supplied) and `issues`.
 
 ## Details
 
-Symmetry is tested as \\\max\|S - S^T\| \le tol \cdot \max(1,
-\max\|S\|)\\. Positive semidefiniteness is tested on the smallest
-eigenvalue of the symmetrised matrix: \\\lambda\_{min} \ge -tol \cdot
-\max(1, \lambda\_{max})\\.
+The tests do not depend on the units. Symmetry and positive
+semidefiniteness are tested on the matrix scaled to a unit diagonal, \\R
+= D^{-1} S D^{-1}\\ with \\D\\ the standard deviations: \\\max\|R -
+R^T\| \le tol\\ and \\\lambda\_{min}(R) \ge -tol \cdot
+\lambda\_{max}(R)\\. A negative variance, or a zero variance with a
+non-zero covariance, is invalid.
 
 ## Examples
 

@@ -100,8 +100,8 @@ such matrices. The attribute <code>"seed"</code> records the seed used.</p>
     <p>A realisation is built on the Gaussian scale and mapped to each quantity's
 marginal distribution by its quantile function (a Gaussian copula):
 $$x = Q\big(\Phi(s)\big),\quad s = (g - \hat{x})/u$$
-with the stated mean and standard deviation. A normal quantity with finite
-<code>bounds</code> is truncated by inverse-CDF transformation, not clipped. Correlation
+with the stated mean and standard deviation. A quantity with finite <code>bounds</code>
+is truncated by inverse-CDF transformation, not clipped. Correlation
 between non-normal quantities is the Gaussian-scale correlation and differs
 slightly from the correlation of the transformed values.</p>
 <p>Memory is <code>M * n</code> doubles per quantity. Use <code>batch</code> and <code><a href="uq_monte_carlo.html">uq_monte_carlo()</a></code>

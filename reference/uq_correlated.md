@@ -66,7 +66,7 @@ uq_correlated(
 - id, units, bounds, distribution:
 
   As
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - max_n:
 
@@ -81,9 +81,9 @@ A `uq_quantity`.
 The eigendecomposition is dense, so this constructor is limited to
 `max_n` elements. For longer records, build the dependence per block (an
 event, a hydrological year) and combine the blocks with
-[`uq_combine()`](https://jonpaynea.github.io/reach.uq/reference/uq_combine.md),
+[`uq_combine()`](https://jonpayneea.github.io/reach.uq/reference/uq_combine.md),
 or use a shared source for the persistent part with
-[`uq_shared_source()`](https://jonpaynea.github.io/reach.uq/reference/uq_shared_source.md).
+[`uq_shared_source()`](https://jonpayneea.github.io/reach.uq/reference/uq_shared_source.md).
 
 ## Examples
 

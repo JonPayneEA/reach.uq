@@ -65,8 +65,8 @@ A `uq_interval`.
 
 ## See also
 
-[`uq_expanded()`](https://jonpaynea.github.io/reach.uq/reference/uq_expanded.md),
-[`uq_bounds()`](https://jonpaynea.github.io/reach.uq/reference/uq_bounds.md)
+[`uq_expanded()`](https://jonpayneea.github.io/reach.uq/reference/uq_expanded.md),
+[`uq_bounds()`](https://jonpayneea.github.io/reach.uq/reference/uq_bounds.md)
 
 ## Examples
 

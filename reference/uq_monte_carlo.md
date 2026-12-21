@@ -30,7 +30,7 @@ uq_monte_carlo(
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
   or a list of them (names become `fn` argument names).
 
 - fn:
@@ -71,7 +71,7 @@ uq_monte_carlo(
 - bias_correct:
 
   As
-  [`uq_sample()`](https://jonpaynea.github.io/reach.uq/reference/uq_sample.md).
+  [`uq_sample()`](https://jonpayneea.github.io/reach.uq/reference/uq_sample.md).
 
 ## Value
 
@@ -80,13 +80,15 @@ A `uq_result`.
 ## Details
 
 The input draws follow
-[`uq_sample()`](https://jonpaynea.github.io/reach.uq/reference/uq_sample.md):
+[`uq_sample()`](https://jonpayneea.github.io/reach.uq/reference/uq_sample.md):
 shared sources are drawn once, from streams keyed by source identifier,
 so the same source gives the same draws in separate calls with the same
 `seed` and `batch_size`. The realisations depend on
 `(seed, batch_size)`, and both are recorded. A realisation whose output
 is not finite, or for which `fn` fails, is counted in `n_invalid` and
-excluded from the summaries. It is never replaced by zero.
+excluded from the summaries. It is never replaced by zero. An output
+element that is missing at the estimates because an input is missing
+stays `NA` in every summary, and does not void the other elements.
 
 Monte Carlo propagation does not need a Jacobian, handles nonlinear and
 discontinuous \\f\\ (segmented ratings near a boundary), and gives
@@ -95,9 +97,9 @@ propagation is conditional on the input uncertainty model.
 
 ## See also
 
-[`uq_bounds()`](https://jonpaynea.github.io/reach.uq/reference/uq_bounds.md),
-[`uq_convergence()`](https://jonpaynea.github.io/reach.uq/reference/uq_convergence.md),
-[`uq_summary()`](https://jonpaynea.github.io/reach.uq/reference/uq_summary.md)
+[`uq_bounds()`](https://jonpayneea.github.io/reach.uq/reference/uq_bounds.md),
+[`uq_convergence()`](https://jonpayneea.github.io/reach.uq/reference/uq_convergence.md),
+[`uq_summary()`](https://jonpayneea.github.io/reach.uq/reference/uq_summary.md)
 
 ## Examples
 
@@ -105,5 +107,5 @@ propagation is conditional on the input uncertainty model.
 h <- uq_quantity(2, u = 0.01, id = "h")
 r <- uq_monte_carlo(h, function(h) 10 * h^2, n = 4000, seed = 42)
 r@sd   # close to 0.4
-#> [1] 0.3939474
+#> [1] 0.4070559
 ```

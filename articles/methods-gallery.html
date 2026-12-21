@@ -380,7 +380,7 @@ at a rate the package reports as a standard error.</p>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/uq_convergence.html">uq_convergence</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"n_valid"</span>, <span class="st">"mean"</span>, <span class="st">"sd"</span>, <span class="st">"se_mean"</span>, <span class="st">"se_sd"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;   n_valid     mean        sd     se_mean       se_sd</span></span>
-<span><span class="co">#&gt; 1   20000 39.99802 0.3989122 0.002820735 0.001994611</span></span></code></pre></div>
+<span><span class="co">#&gt; 1   20000 40.00245 0.4004419 0.002831552 0.002002259</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="non-gaussian-input-an-empirical-quantity">14. Non-Gaussian input: an empirical quantity<a class="anchor" aria-label="anchor" href="#non-gaussian-input-an-empirical-quantity"></a>
@@ -413,7 +413,7 @@ The type must be stated.</p>
 <span><span class="va">b_blk</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_bootstrap.html">uq_bootstrap</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">mean</span>, type <span class="op">=</span> <span class="st">"moving_block"</span>, block_length <span class="op">=</span> <span class="fl">25</span>, B <span class="op">=</span> <span class="fl">1500</span>, seed <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>iid <span class="op">=</span> <span class="va">b_iid</span><span class="op">@</span><span class="va">sd</span>, moving_block <span class="op">=</span> <span class="va">b_blk</span><span class="op">@</span><span class="va">sd</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          iid moving_block </span></span>
-<span><span class="co">#&gt;   0.07713253   0.20193388</span></span>
+<span><span class="co">#&gt;   0.07422464   0.19834093</span></span>
 <span><span class="fu">op</span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">rg</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">b_iid</span><span class="op">@</span><span class="va">samples</span>, <span class="va">b_blk</span><span class="op">@</span><span class="va">samples</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html" class="external-link">hist</a></span><span class="op">(</span><span class="va">b_blk</span><span class="op">@</span><span class="va">samples</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>, breaks <span class="op">=</span> <span class="fl">40</span>, xlim <span class="op">=</span> <span class="va">rg</span>, freq <span class="op">=</span> <span class="cn">FALSE</span>, col <span class="op">=</span> <span class="fu">tint</span><span class="op">(</span><span class="va">rust</span>, <span class="fl">0.45</span><span class="op">)</span>, border <span class="op">=</span> <span class="cn">NA</span>,</span>
@@ -490,7 +490,7 @@ is, and coverage is not claimed unless you state it.</p>
 <span><span class="va">tab</span></span>
 <span><span class="co">#&gt;                                                    interval    lower    upper</span></span>
 <span><span class="co">#&gt; expanded, k = 2 (first order) expanded, k = 2 (first order) 39.20000 40.80000</span></span>
-<span><span class="co">#&gt; 90% quantile (Monte Carlo)       90% quantile (Monte Carlo) 39.35371 40.65733</span></span>
+<span><span class="co">#&gt; 90% quantile (Monte Carlo)       90% quantile (Monte Carlo) 39.35476 40.65581</span></span>
 <span><span class="co">#&gt; log interval, F band                   log interval, F band 39.20795 40.80805</span></span>
 <span><span class="co">#&gt;                                               type</span></span>
 <span><span class="co">#&gt; expanded, k = 2 (first order) expanded_uncertainty</span></span>

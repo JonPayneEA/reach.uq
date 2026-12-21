@@ -65,8 +65,10 @@ uq_refit_bands(
 
 - seed:
 
-  Integer or `NULL`. Applied with
-  [`set.seed()`](https://rdrr.io/r/base/Random.html) when given.
+  Integer or `NULL`. With a seed the draws are reproducible and the
+  caller's random state is left as it was. With `NULL` the draws come
+  from the caller's own stream, so an earlier
+  [`set.seed()`](https://rdrr.io/r/base/Random.html) governs them.
 
 ## Value
 
@@ -96,8 +98,8 @@ and does not warn: the caller words the message.
 
 ## See also
 
-[`uq_bootstrap()`](https://jonpaynea.github.io/reach.uq/reference/uq_bootstrap.md),
-[`uq_range_variants()`](https://jonpaynea.github.io/reach.uq/reference/uq_range_variants.md)
+[`uq_bootstrap()`](https://jonpayneea.github.io/reach.uq/reference/uq_bootstrap.md),
+[`uq_range_variants()`](https://jonpayneea.github.io/reach.uq/reference/uq_range_variants.md)
 
 ## Examples
 

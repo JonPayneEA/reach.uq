@@ -1,7 +1,7 @@
 # Standard error of the log residuals, factor and mean-relationship error
 
 Thin accessors over
-[`uq_log_residual_statistics()`](https://jonpaynea.github.io/reach.uq/reference/uq_log_residual_statistics.md)
+[`uq_log_residual_statistics()`](https://jonpayneea.github.io/reach.uq/reference/uq_log_residual_statistics.md)
 with the vocabulary of the rating-assessment literature. Their method
 identifiers state that they are independent formulations from the JCGM
 equations. Equivalence with any particular UKCEH or Environment Agency
@@ -22,7 +22,7 @@ uq_smr(gradient, covariance)
 - gauged, rated, n_params:
 
   As
-  [`uq_log_residual_statistics()`](https://jonpaynea.github.io/reach.uq/reference/uq_log_residual_statistics.md).
+  [`uq_log_residual_statistics()`](https://jonpayneea.github.io/reach.uq/reference/uq_log_residual_statistics.md).
 
 - gradient:
 

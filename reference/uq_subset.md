@@ -5,9 +5,9 @@ elements taken from one series stay correctly correlated and an element
 subtracted from itself gives zero. Element-level independent parts
 become named sources (`"<id>::<position>"`), which needs an `m x m`
 block for `m` selected elements. For large windows use
-[`uq_weighted_sum()`](https://jonpaynea.github.io/reach.uq/reference/uq_weighted_sum.md)
+[`uq_weighted_sum()`](https://jonpayneea.github.io/reach.uq/reference/uq_weighted_sum.md)
 or
-[`uq_integrate()`](https://jonpaynea.github.io/reach.uq/reference/uq_integrate.md)
+[`uq_integrate()`](https://jonpayneea.github.io/reach.uq/reference/uq_integrate.md)
 with zero weights outside the window instead.
 
 ## Usage
@@ -21,7 +21,7 @@ uq_subset(x, i, id = NULL, max_elements = 5000L)
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - i:
 

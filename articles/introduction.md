@@ -27,11 +27,11 @@ error, because missing evidence is not zero uncertainty.
 
 ## Where to go next
 
-- [`vignette("user-guide")`](https://jonpaynea.github.io/reach.uq/articles/user-guide.md)
+- [`vignette("user-guide")`](https://jonpayneea.github.io/reach.uq/articles/user-guide.md)
   is the full guide: each function with its equation and code that runs
   when the guide is built.
-- [`vignette("rating-uncertainty")`](https://jonpaynea.github.io/reach.uq/articles/rating-uncertainty.md)
+- [`vignette("rating-uncertainty")`](https://jonpayneea.github.io/reach.uq/articles/rating-uncertainty.md)
   takes stage through a rating curve, supplied as a closure.
-- [`vignette("flode-integration")`](https://jonpaynea.github.io/reach.uq/articles/flode-integration.md)
+- [`vignette("flode-integration")`](https://jonpayneea.github.io/reach.uq/articles/flode-integration.md)
   is a design note on how the domain packages should call this package.
   The integration it describes is not yet verified.

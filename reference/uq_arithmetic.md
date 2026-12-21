@@ -21,7 +21,7 @@ uq_ratio(x, y, id = NULL, denominator_k = 3)
 - ...:
 
   For `uq_sum()`, two or more
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
   objects.
 
 - id:
@@ -30,7 +30,7 @@ uq_ratio(x, y, id = NULL, denominator_k = 3)
 
 - x, y:
 
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
   operands.
 
 - denominator_k:
@@ -55,7 +55,7 @@ operand is large. For the ratio, `uq_ratio()` warns when the denominator
 lies within `denominator_k` standard uncertainties of zero, where the
 first-order approximation fails and the ratio distribution has heavy
 tails. Use Monte Carlo propagation
-([`uq_monte_carlo()`](https://jonpaynea.github.io/reach.uq/reference/uq_monte_carlo.md))
+([`uq_monte_carlo()`](https://jonpayneea.github.io/reach.uq/reference/uq_monte_carlo.md))
 there.
 
 Operands must have equal length, or one of them length one. Units must

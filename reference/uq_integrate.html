@@ -87,12 +87,13 @@ forming its covariance.</p>
 
 
 <dt id="arg-dt">dt<a class="anchor" aria-label="anchor" href="#arg-dt"></a></dt>
-<dd><p>Time step in seconds: one number, or (rectangular) one per element,
+<dd><p>Time step in seconds (or a <code>difftime</code>): one number, or (rectangular) one per element,
 or (trapezoid) one per interval (<code>length(x) - 1</code>). Ignored if <code>time</code> is given.</p></dd>
 
 
 <dt id="arg-time">time<a class="anchor" aria-label="anchor" href="#arg-time"></a></dt>
-<dd><p>Optional <code>POSIXct</code> or numeric (seconds) times, one per element.</p></dd>
+<dd><p>Optional times, one per element: <code>POSIXct</code>, <code>Date</code>, <code>difftime</code>, or
+numeric seconds. Dates and difftimes are converted to seconds.</p></dd>
 
 
 <dt id="arg-rule">rule<a class="anchor" aria-label="anchor" href="#arg-rule"></a></dt>

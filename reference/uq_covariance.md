@@ -5,10 +5,10 @@ cross-covariance between `x` and `y`. Dense matrices do not scale: a
 ten-year 15-minute record has about 350,000 timesteps and a dense double
 covariance needs about 980 GB. This function refuses sizes above
 `max_n`. For long series use
-[`uq_weighted_sum()`](https://jonpaynea.github.io/reach.uq/reference/uq_weighted_sum.md),
-[`uq_integrate()`](https://jonpaynea.github.io/reach.uq/reference/uq_integrate.md)
+[`uq_weighted_sum()`](https://jonpayneea.github.io/reach.uq/reference/uq_weighted_sum.md),
+[`uq_integrate()`](https://jonpayneea.github.io/reach.uq/reference/uq_integrate.md)
 or
-[`uq_propagate()`](https://jonpaynea.github.io/reach.uq/reference/uq_propagate.md),
+[`uq_propagate()`](https://jonpayneea.github.io/reach.uq/reference/uq_propagate.md),
 which work from the loadings and never form the matrix.
 
 ## Usage
@@ -27,12 +27,12 @@ uq_covariance(
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - y:
 
   An optional second
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - scale:
 

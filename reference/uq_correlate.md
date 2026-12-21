@@ -20,12 +20,12 @@ uq_correlate(x, y, rho)
 - x:
 
   The reference
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - y:
 
   The
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
   to correlate with it. Same length as `x`.
 
 - rho:

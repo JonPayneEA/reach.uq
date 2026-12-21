@@ -137,7 +137,9 @@ streams keyed by source identifier, so the same source gives the same draws
 in separate calls with the same <code>seed</code> and <code>batch_size</code>. The realisations
 depend on <code>(seed, batch_size)</code>, and both are recorded. A realisation whose
 output is not finite, or for which <code>fn</code> fails, is counted in <code>n_invalid</code> and
-excluded from the summaries. It is never replaced by zero.</p>
+excluded from the summaries. It is never replaced by zero. An output element
+that is missing at the estimates because an input is missing stays <code>NA</code> in
+every summary, and does not void the other elements.</p>
 <p>Monte Carlo propagation does not need a Jacobian, handles nonlinear and
 discontinuous \(f\) (segmented ratings near a boundary), and gives
 asymmetric intervals. It does not remove model error: an interval from a
@@ -153,7 +155,7 @@ propagation is conditional on the input uncertainty model.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">h</span> <span class="op">&lt;-</span> <span class="fu"><a href="uq_quantity.html">uq_quantity</a></span><span class="op">(</span><span class="fl">2</span>, u <span class="op">=</span> <span class="fl">0.01</span>, id <span class="op">=</span> <span class="st">"h"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">uq_monte_carlo</span><span class="op">(</span><span class="va">h</span>, <span class="kw">function</span><span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="fl">10</span> <span class="op">*</span> <span class="va">h</span><span class="op">^</span><span class="fl">2</span>, n <span class="op">=</span> <span class="fl">4000</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">r</span><span class="op">@</span><span class="va">sd</span>   <span class="co"># close to 0.4</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.3939474</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.4070559</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

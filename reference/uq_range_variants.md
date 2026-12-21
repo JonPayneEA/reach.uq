@@ -34,7 +34,7 @@ per element of `base`. `NULL` if `curves` is empty.
 
 ## See also
 
-[`uq_refit_bands()`](https://jonpaynea.github.io/reach.uq/reference/uq_refit_bands.md)
+[`uq_refit_bands()`](https://jonpayneea.github.io/reach.uq/reference/uq_refit_bands.md)
 
 ## Examples
 

@@ -1,10 +1,10 @@
 # The result of a stochastic propagation
 
 Returned by
-[`uq_monte_carlo()`](https://jonpaynea.github.io/reach.uq/reference/uq_monte_carlo.md),
-[`uq_bootstrap()`](https://jonpaynea.github.io/reach.uq/reference/uq_bootstrap.md)
+[`uq_monte_carlo()`](https://jonpayneea.github.io/reach.uq/reference/uq_monte_carlo.md),
+[`uq_bootstrap()`](https://jonpayneea.github.io/reach.uq/reference/uq_bootstrap.md)
 and
-[`uq_propagate()`](https://jonpaynea.github.io/reach.uq/reference/uq_propagate.md)
+[`uq_propagate()`](https://jonpayneea.github.io/reach.uq/reference/uq_propagate.md)
 with `method = "monte_carlo"`. It is an S7 object with these properties,
 read with `@`:
 
@@ -31,16 +31,16 @@ read with `@`:
 - `batch_size`, `method_id`, `inputs`, `limitations`, `notes`.
 
 Summarise with
-[`uq_summary()`](https://jonpaynea.github.io/reach.uq/reference/uq_summary.md),
+[`uq_summary()`](https://jonpayneea.github.io/reach.uq/reference/uq_summary.md),
 interval with
-[`uq_bounds()`](https://jonpaynea.github.io/reach.uq/reference/uq_bounds.md),
+[`uq_bounds()`](https://jonpayneea.github.io/reach.uq/reference/uq_bounds.md),
 assess precision with
-[`uq_convergence()`](https://jonpaynea.github.io/reach.uq/reference/uq_convergence.md)
+[`uq_convergence()`](https://jonpayneea.github.io/reach.uq/reference/uq_convergence.md)
 and audit with
-[`uq_provenance()`](https://jonpaynea.github.io/reach.uq/reference/uq_provenance.md).
+[`uq_provenance()`](https://jonpayneea.github.io/reach.uq/reference/uq_provenance.md).
 
 ## See also
 
-[`uq_monte_carlo()`](https://jonpaynea.github.io/reach.uq/reference/uq_monte_carlo.md),
-[`uq_bounds()`](https://jonpaynea.github.io/reach.uq/reference/uq_bounds.md),
-[`uq_convergence()`](https://jonpaynea.github.io/reach.uq/reference/uq_convergence.md)
+[`uq_monte_carlo()`](https://jonpayneea.github.io/reach.uq/reference/uq_monte_carlo.md),
+[`uq_bounds()`](https://jonpayneea.github.io/reach.uq/reference/uq_bounds.md),
+[`uq_convergence()`](https://jonpayneea.github.io/reach.uq/reference/uq_convergence.md)

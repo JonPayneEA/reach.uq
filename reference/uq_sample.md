@@ -19,7 +19,7 @@ uq_sample(x, n = 1000L, seed = NULL, batch = 1L, bias_correct = FALSE)
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
   or a list of them.
 
 - n:
@@ -49,14 +49,13 @@ such matrices. The attribute `"seed"` records the seed used.
 A realisation is built on the Gaussian scale and mapped to each
 quantity's marginal distribution by its quantile function (a Gaussian
 copula): \$\$x = Q\big(\Phi(s)\big),\quad s = (g - \hat{x})/u\$\$ with
-the stated mean and standard deviation. A normal quantity with finite
-`bounds` is truncated by inverse-CDF transformation, not clipped.
-Correlation between non-normal quantities is the Gaussian-scale
-correlation and differs slightly from the correlation of the transformed
-values.
+the stated mean and standard deviation. A quantity with finite `bounds`
+is truncated by inverse-CDF transformation, not clipped. Correlation
+between non-normal quantities is the Gaussian-scale correlation and
+differs slightly from the correlation of the transformed values.
 
 Memory is `M * n` doubles per quantity. Use `batch` and
-[`uq_monte_carlo()`](https://jonpaynea.github.io/reach.uq/reference/uq_monte_carlo.md)
+[`uq_monte_carlo()`](https://jonpayneea.github.io/reach.uq/reference/uq_monte_carlo.md)
 for long series.
 
 ## Examples

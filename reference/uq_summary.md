@@ -16,7 +16,7 @@ uq_summary(x, zero_tol = 1e-08, probs = c(0.05, 0.5, 0.95))
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
   or `uq_result`.
 
 - zero_tol:

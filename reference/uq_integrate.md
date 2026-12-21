@@ -27,18 +27,19 @@ uq_integrate(
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
   series.
 
 - dt:
 
-  Time step in seconds: one number, or (rectangular) one per element, or
-  (trapezoid) one per interval (`length(x) - 1`). Ignored if `time` is
-  given.
+  Time step in seconds (or a `difftime`): one number, or (rectangular)
+  one per element, or (trapezoid) one per interval (`length(x) - 1`).
+  Ignored if `time` is given.
 
 - time:
 
-  Optional `POSIXct` or numeric (seconds) times, one per element.
+  Optional times, one per element: `POSIXct`, `Date`, `difftime`, or
+  numeric seconds. Dates and difftimes are converted to seconds.
 
 - rule:
 

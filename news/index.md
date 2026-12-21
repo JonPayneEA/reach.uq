@@ -2,6 +2,40 @@
 
 ## reach.uq 0.0.0.9000
 
+### Corrections, December 2026
+
+These gave wrong uncertainties without a warning. Results that used them
+need recomputing.
+
+- A `covariance` or `correlation` with small variances (standard
+  uncertainties of about 1e-4 or less, in the units used) lost some or
+  all of its uncertainty. Validation also passed invalid matrices with
+  small entries. Neither depends on units now.
+- `x - x[i]`, and any ratio of a series to one of its own elements,
+  counted the shared element twice as independent. It now cancels.
+- [`uq_combine()`](https://jonpayneea.github.io/reach.uq/reference/uq_combine.md)
+  renumbered elements, so a joined series did not cancel against the
+  original.
+- Some pairs of source names, such as `Aa` and `BB`, shared random draws
+  in Monte Carlo. **Draws for a given seed have changed.** A chance
+  collision is now an error (`uq_error_stream`).
+- [`uq_rainfall()`](https://jonpayneea.github.io/reach.uq/reference/uq_rainfall.md)
+  with nothing assessed reported zero uncertainty. It is now refused.
+
+Also corrected:
+
+- One missing element no longer voids a Monte Carlo run: that element
+  stays `NA`.
+- [`uq_integrate()`](https://jonpayneea.github.io/reach.uq/reference/uq_integrate.md)
+  converts `Date` and `difftime` to seconds.
+- Tables carry limitations and empirical draws.
+- A source named like its quantity is a separate variable in sampling.
+- `bounds` apply to uniform, triangular and lognormal quantities as well
+  as normal ones.
+- `uq_refit_bands(seed = )` leaves the caller’s random state alone.
+
+### First version
+
 First development version.
 
 - Core classes: `uq_quantity`, `uq_component`, `uq_budget`,

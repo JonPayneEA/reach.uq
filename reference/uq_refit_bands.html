@@ -112,7 +112,9 @@ Details).</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
-<dd><p>Integer or <code>NULL</code>. Applied with <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> when given.</p></dd>
+<dd><p>Integer or <code>NULL</code>. With a seed the draws are reproducible and the
+caller's random state is left as it was. With <code>NULL</code> the draws come from the
+caller's own stream, so an earlier <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> governs them.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -15,7 +15,7 @@ uq_convert(x, factor = 1, offset = 0, units = x@units)
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - factor:
 

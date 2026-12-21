@@ -149,7 +149,8 @@ with shared source definitions held once, apart from the
 observations:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_to_tables.html">uq_to_tables</a></span><span class="op">(</span><span class="va">Q</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "observations" "sources"      "loadings"     "independent"  "meta"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "observations" "sources"      "loadings"     "independent"  "limitations" </span></span>
+<span><span class="co">#&gt; [6] "marginal"     "meta"</span></span></code></pre></div>
 <p><code>reach.io</code> owns the observation store. The original
 observations are never overwritten. The uncertainty assessment, the
 measurement model and any generated realisation are separate

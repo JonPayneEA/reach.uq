@@ -44,9 +44,9 @@ derived and must not be confused: \$\$F = \exp(s_e)\\
 
 ## See also
 
-[`uq_see()`](https://jonpaynea.github.io/reach.uq/reference/uq_see.md),
-[`uq_fse()`](https://jonpaynea.github.io/reach.uq/reference/uq_see.md),
-[`uq_log_interval()`](https://jonpaynea.github.io/reach.uq/reference/uq_log_interval.md)
+[`uq_see()`](https://jonpayneea.github.io/reach.uq/reference/uq_see.md),
+[`uq_fse()`](https://jonpayneea.github.io/reach.uq/reference/uq_see.md),
+[`uq_log_interval()`](https://jonpayneea.github.io/reach.uq/reference/uq_log_interval.md)
 
 ## Examples
 

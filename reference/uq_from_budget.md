@@ -1,9 +1,9 @@
 # Turn an uncertainty budget into a quantity
 
 Builds a
-[`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md)
+[`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md)
 from a
-[`uq_budget()`](https://jonpaynea.github.io/reach.uq/reference/uq_budget.md)
+[`uq_budget()`](https://jonpayneea.github.io/reach.uq/reference/uq_budget.md)
 and a vector of estimates. Each component contributes the amplitude
 \\c\\u\\, multiplied by \\\|\hat{x}\|\\ for a relative component:
 
@@ -29,7 +29,7 @@ uq_from_budget(
 - budget:
 
   A
-  [`uq_budget()`](https://jonpaynea.github.io/reach.uq/reference/uq_budget.md).
+  [`uq_budget()`](https://jonpayneea.github.io/reach.uq/reference/uq_budget.md).
 
 - estimate:
 
@@ -56,7 +56,7 @@ uq_from_budget(
 - bounds, distribution, index:
 
   As
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 
 - share_id:
 

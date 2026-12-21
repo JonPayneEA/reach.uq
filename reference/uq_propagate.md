@@ -32,7 +32,7 @@ uq_propagate(
 - x:
 
   A
-  [`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md),
+  [`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md),
   or a list of them. A list's names are the argument names passed to
   `fn`. Unnamed inputs are passed by position.
 
@@ -83,7 +83,7 @@ uq_propagate(
 - ...:
 
   For `"monte_carlo"`, passed to
-  [`uq_monte_carlo()`](https://jonpaynea.github.io/reach.uq/reference/uq_monte_carlo.md).
+  [`uq_monte_carlo()`](https://jonpayneea.github.io/reach.uq/reference/uq_monte_carlo.md).
 
 ## Value
 
@@ -119,12 +119,12 @@ than `convergence_tol`. Non-finite evaluations give `NA` derivatives,
 with a warning, and never zeros.
 
 **Method.** `"monte_carlo"` hands over to
-[`uq_monte_carlo()`](https://jonpaynea.github.io/reach.uq/reference/uq_monte_carlo.md).
+[`uq_monte_carlo()`](https://jonpayneea.github.io/reach.uq/reference/uq_monte_carlo.md).
 
 ## See also
 
-[`uq_monte_carlo()`](https://jonpaynea.github.io/reach.uq/reference/uq_monte_carlo.md),
-[`uq_components()`](https://jonpaynea.github.io/reach.uq/reference/uq_components.md)
+[`uq_monte_carlo()`](https://jonpayneea.github.io/reach.uq/reference/uq_monte_carlo.md),
+[`uq_components()`](https://jonpayneea.github.io/reach.uq/reference/uq_components.md)
 
 ## Examples
 

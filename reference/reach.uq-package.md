@@ -7,7 +7,7 @@ relationships. Application packages interpret the result.
 ## Details
 
 The central object is the
-[`uq_quantity()`](https://jonpaynea.github.io/reach.uq/reference/uq_quantity.md).
+[`uq_quantity()`](https://jonpayneea.github.io/reach.uq/reference/uq_quantity.md).
 It holds a reference estimate and its uncertainty as loadings on named,
 mutually independent standard-normal sources:
 
