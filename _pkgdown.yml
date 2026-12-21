@@ -21,3 +21,8 @@ reference:
     contents: [uq_log_residual_statistics, uq_see, uq_log_interval]
   - title: Summaries, provenance and validation
     contents: [uq_standard, uq_expanded, uq_bounds, uq_components, uq_summary, uq_provenance, uq_to_tables, uq_validate]
+articles:
+  - title: Guides
+    contents: [user-guide, introduction, rating-uncertainty, flode-integration]
+news:
+  cran_dates: false
