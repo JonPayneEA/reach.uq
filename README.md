@@ -36,6 +36,46 @@ uq_components(Q)                      # which source contributes what
 Covariance is stored as `LL' + diag(a^2)`, never densely. A ten-year 15-minute
 record (about 350,000 steps) integrates in seconds and a few hundred megabytes.
 
+## Examples
+
+Each figure below is computed by the package. The scripts are in `inst/examples/`.
+
+### Real rain gauge data through reach.io
+
+One month (January 2024) of 15-minute rainfall for three Environment Agency gauges near Bristol, downloaded with `reach.io::download_hydrology()`.
+
+![Paulton gauge: the wettest 12 hours with 2u bars, and the month's accumulation with its 2u band](man/figures/rain-gauge.png)
+
+| Gauge | Monthly total (mm) | Standard uncertainty (mm) | Note |
+|---|---:|---:|---|
+| Paulton | 97.8 | 5.8 | Good, 0.2 mm tip size |
+| Barrow Gurney | 83.4 | 5.2 | Flagged Suspect for every step |
+| Keynsham | 98.9 | 4.9 | 27 steps missing, resolution not assessed |
+
+The 5 per cent calibration uncertainty is an **assumption** for illustration. It is not a measurement of these gauges, and it dominates every total. Naming the calibration source as shared across the three gauges raises the uncertainty of their mean from 2.7 mm to 4.7 mm.
+
+The example also exposed a limitation. `uq_rainfall()` treats the resolution term as independent noise at every step. For a tipping bucket that overstates the accumulated resolution uncertainty. See `validation/rain_gauge_example.md` and limitation 15 in `documentation/scientific_limitations.md`.
+
+### Shared error against independent noise
+
+Summing n readings of u = 1 gives u = sqrt(n) when the error is independent and u = n when one systematic source is shared.
+
+![Standard uncertainty of a sum against the number of readings, for shared and independent error](man/figures/shared-vs-independent.png)
+
+### First order against Monte Carlo
+
+A first-order result is only as good as the linearisation. At a step in a rating, the derivative sees almost none of the discontinuity. Monte Carlo does.
+
+![Monte Carlo draws split across a rating step, with the narrow first-order band](man/figures/first-order-vs-monte-carlo.png)
+
+### Correlated error through time
+
+`uq_correlated()` builds temporal or spatial dependence from a kernel while keeping marginal variances exact.
+
+![Six realisations of exponentially correlated error](man/figures/correlated-errors.png)
+
+For the equations behind each of these, see the user guide: `vignette("user-guide")`.
+
 ## What it provides
 
 - Uncertain quantities, components, budgets and intervals with explicit semantics.
