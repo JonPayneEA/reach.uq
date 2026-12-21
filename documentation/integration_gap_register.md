@@ -4,7 +4,7 @@ Each gap states what is missing, what it blocks, and who decides. Status is curr
 
 | ID | Gap | Blocks | Owner | Status |
 |---|---|---|---|---|
-| G-01 | Ecosystem classes are named `Flode*`. The specification names `uq_*`. reach.uq exports `uq_*()` constructors and keeps the generators internal. | Consistency only. | Jon Payne | Open. Decision needed: keep `uq_*`, or add `FlodeQuantity` aliases. |
+| G-01 | Ecosystem classes are named `Flode*`. The specification names `uq_*`. reach.uq exports `uq_*()` constructors and keeps the generators internal. | Consistency only. | Jon Payne | Closed. Decision (Jon Payne): keep `uq_*`. No `Flode*` rename or aliases. |
 | G-02 | No UKCEH WP3 source file is on the machine. Only a secondary mapping note in reach.hydro. | Phase 2 UKCEH methods, all 12 verification items, UKCEH comparison tests. | Jon Payne | **Blocked.** Needs the files. |
 | G-03 | No licence or permission statement for UKCEH code or data. | Any reuse of UKCEH code, even by translation. | Jon Payne, UKCEH | **Blocked.** Independent implementation from published equations is what reach.uq does now. |
 | G-04 | reach.uq does not use reach.utils. Its assertions raise unclassed errors, its logging is unused, its datetime helpers are not needed. | Ecosystem consistency of messages. | Jon Payne | Open. Reconsider when reach.uq needs logging for long runs. |
