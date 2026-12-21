@@ -111,6 +111,8 @@ Six realisations of exponentially correlated error
 
 For the equations behind each of these, see the user guide:
 [`vignette("user-guide")`](https://jonpaynea.github.io/reach.uq/articles/user-guide.md).
+[`vignette("methods-gallery")`](https://jonpaynea.github.io/reach.uq/articles/methods-gallery.md)
+has one worked example with a figure for each method.
 
 ## What it provides
 

@@ -65,109 +65,39 @@
 
     
     
-<div class="section level2">
-<h2 id="what-this-package-does">What this package does<a class="anchor" aria-label="anchor" href="#what-this-package-does"></a>
-</h2>
 <p>The domain packages define physical and statistical relationships.
 <code>reach.uq</code> represents uncertainty and propagates it through
 those relationships. Application packages interpret the result.</p>
-<p>The design rests on one idea. An uncertain quantity is a reference
-estimate plus loadings on <strong>named, independent
-sources</strong>:</p>
-<p><span class="math display">\[x_i = \hat{x}_i + \sum_k L_{ik} z_k +
-a_i e_i\]</span></p>
-<p>Two quantities that use the same source name share the same random
-variable. The covariance is <span class="math inline">\(LL^T +
-\mathrm{diag}(a^2)\)</span> and is never stored densely.</p>
-</div>
-<div class="section level2">
-<h2 id="a-quantity">A quantity<a class="anchor" aria-label="anchor" href="#a-quantity"></a>
-</h2>
-<p><code>u</code> is required. Write <code>u = 0</code> to say a
-quantity is exact. Omitting it is an error, because missing evidence is
-not zero uncertainty.</p>
+<p>An uncertain quantity is an estimate plus loadings on <strong>named,
+independent sources</strong>. Two quantities that use the same source
+name share a random variable, so dependence survives every later
+calculation.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_quantity.html">uq_quantity</a></span><span class="op">(</span><span class="fl">10</span>, u <span class="op">=</span> <span class="fl">2</span>, id <span class="op">=</span> <span class="st">"x"</span><span class="op">)</span></span>
-<span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_quantity.html">uq_quantity</a></span><span class="op">(</span><span class="fl">20</span>, u <span class="op">=</span> <span class="fl">3</span>, id <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_arithmetic.html">uq_sum</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span><span class="op">)</span>        <span class="co"># sqrt(13)</span></span>
-<span><span class="co">#&gt; [1] 3.605551</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="shared-sources-keep-their-identity">Shared sources keep their identity<a class="anchor" aria-label="anchor" href="#shared-sources-keep-their-identity"></a>
-</h2>
-<p>Subtracting a quantity from itself gives exactly zero, because the
-same source cancels. A distinct quantity with the same standard
-uncertainty does not.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_arithmetic.html">uq_difference</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">x</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_arithmetic.html">uq_difference</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">x</span><span class="op">)</span><span class="op">)</span>    <span class="co"># 0: the same source cancels</span></span>
 <span><span class="co">#&gt; [1] 0</span></span>
-<span><span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_arithmetic.html">uq_difference</a></span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="../reference/uq_quantity.html">uq_quantity</a></span><span class="op">(</span><span class="fl">10</span>, u <span class="op">=</span> <span class="fl">2</span>, id <span class="op">=</span> <span class="st">"x_other"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 2.828427</span></span></code></pre></div>
-<p>A known correlation between two quantities is imposed explicitly.
-Perfect positive correlation gives the textbook results.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">y1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_correlate.html">uq_correlate</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span>, rho <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>sum <span class="op">=</span> <span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_arithmetic.html">uq_sum</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y1</span><span class="op">)</span><span class="op">)</span>, difference <span class="op">=</span> <span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_arithmetic.html">uq_difference</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;        sum difference </span></span>
-<span><span class="co">#&gt;          5          1</span></span></code></pre></div>
-</div>
+<span><span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_arithmetic.html">uq_sum</a></span><span class="op">(</span><span class="va">x</span>, <span class="fu"><a href="../reference/uq_quantity.html">uq_quantity</a></span><span class="op">(</span><span class="fl">20</span>, u <span class="op">=</span> <span class="fl">3</span>, id <span class="op">=</span> <span class="st">"y"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>   <span class="co"># sqrt(13)</span></span>
+<span><span class="co">#&gt; [1] 3.605551</span></span></code></pre></div>
+<p><code>u</code> is required. Write <code>u = 0</code> for an exact
+quantity. Omitting it is an error, because missing evidence is not zero
+uncertainty.</p>
 <div class="section level2">
-<h2 id="persistent-error-against-independent-noise">Persistent error against independent noise<a class="anchor" aria-label="anchor" href="#persistent-error-against-independent-noise"></a>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" aria-label="anchor" href="#where-to-go-next"></a>
 </h2>
-<p>One hundred independent measurements of standard uncertainty 1 sum to
-an uncertainty of 10. One shared systematic error of 1 sums to 100. Both
-are computed without an <span class="math inline">\(n \times n\)</span>
-matrix.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">independent</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_quantity.html">uq_quantity</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">100</span><span class="op">)</span>, u <span class="op">=</span> <span class="fl">1</span>, id <span class="op">=</span> <span class="st">"noise"</span><span class="op">)</span></span>
-<span><span class="va">systematic</span>  <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_shared_source.html">uq_shared_source</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_quantity.html">uq_quantity</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">100</span><span class="op">)</span>, u <span class="op">=</span> <span class="fl">0</span>, id <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span>, <span class="st">"bias"</span>, u <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>independent <span class="op">=</span> <span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_weighted_sum.html">uq_weighted_sum</a></span><span class="op">(</span><span class="va">independent</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>  systematic  <span class="op">=</span> <span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_weighted_sum.html">uq_weighted_sum</a></span><span class="op">(</span><span class="va">systematic</span>,  <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">100</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; independent  systematic </span></span>
-<span><span class="co">#&gt;          10         100</span></span></code></pre></div>
+<ul>
+<li>
+<code><a href="../articles/user-guide.html">vignette("user-guide")</a></code> is the full guide: each function
+with its equation and code that runs when the guide is built.</li>
+<li>
+<code><a href="../articles/rating-uncertainty.html">vignette("rating-uncertainty")</a></code> takes stage through a
+rating curve, supplied as a closure.</li>
+<li>
+<code><a href="../articles/flode-integration.html">vignette("flode-integration")</a></code> is a design note on how
+the domain packages should call this package. The integration it
+describes is not yet verified.</li>
+</ul>
 </div>
-<div class="section level2">
-<h2 id="intervals-keep-their-meaning">Intervals keep their meaning<a class="anchor" aria-label="anchor" href="#intervals-keep-their-meaning"></a>
-</h2>
-<p>An expanded uncertainty interval is labelled with its coverage
-factor. No coverage probability is claimed unless you state one and its
-assumption.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/uq_expanded.html">uq_expanded</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_quantity.html">uq_quantity</a></span><span class="op">(</span><span class="fl">10</span>, u <span class="op">=</span> <span class="fl">0.5</span>, id <span class="op">=</span> <span class="st">"z"</span><span class="op">)</span>, k <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; &lt;uq_interval&gt; expanded_uncertainty  n = 1  [units not set]</span></span>
-<span><span class="co">#&gt;   lower: 9</span></span>
-<span><span class="co">#&gt;   upper: 11</span></span>
-<span><span class="co">#&gt;   level: not asserted   k: 2</span></span>
-<span><span class="co">#&gt;   basis: k * u with k = 2; coverage not asserted</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="monte-carlo">Monte Carlo<a class="anchor" aria-label="anchor" href="#monte-carlo"></a>
-</h2>
-<p>Monte Carlo propagation draws each source once from a stream keyed by
-the source name, so a shared source gives the same draws in every call
-that uses the same seed. The result records its seed, generator and
-invalid-realisation count.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">h</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_quantity.html">uq_quantity</a></span><span class="op">(</span><span class="fl">2</span>, u <span class="op">=</span> <span class="fl">0.01</span>, id <span class="op">=</span> <span class="st">"h"</span><span class="op">)</span></span>
-<span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_monte_carlo.html">uq_monte_carlo</a></span><span class="op">(</span><span class="va">h</span>, <span class="kw">function</span><span class="op">(</span><span class="va">h</span><span class="op">)</span> <span class="fl">10</span> <span class="op">*</span> <span class="va">h</span><span class="op">^</span><span class="fl">2</span>, n <span class="op">=</span> <span class="fl">5000</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span></span>
-<span><span class="va">r</span></span>
-<span><span class="co">#&gt; &lt;uq_result&gt; mc008  method: monte_carlo  outputs: 1</span></span>
-<span><span class="co">#&gt;   realisations: 5000 requested, 5000 valid, 0 invalid</span></span>
-<span><span class="co">#&gt;   mean: 39.996</span></span>
-<span><span class="co">#&gt;   sd:   0.39648</span></span>
-<span><span class="co">#&gt;   seed: 42  batch size: 1000  samples kept: yes</span></span>
-<span><span class="fu"><a href="../reference/uq_bounds.html">uq_bounds</a></span><span class="op">(</span><span class="va">r</span>, level <span class="op">=</span> <span class="fl">0.9</span><span class="op">)</span></span>
-<span><span class="co">#&gt; &lt;uq_interval&gt; quantile  n = 1  [units not set]</span></span>
-<span><span class="co">#&gt;   lower: 39.339</span></span>
-<span><span class="co">#&gt;   upper: 40.652</span></span>
-<span><span class="co">#&gt;   level: 0.9   k: -</span></span>
-<span><span class="co">#&gt;   basis: central quantile interval of 5000 realisations (type 7 quantiles); interpretation not asserted beyond the sampling model</span></span></code></pre></div>
-<p>See <code><a href="../articles/rating-uncertainty.html">vignette("rating-uncertainty")</a></code> for stage through a
-rating curve, and <code><a href="../articles/flode-integration.html">vignette("flode-integration")</a></code> for how the
-domain packages should call this package.</p>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
-    </nav></aside>
+  </main>
 </div>
 
 

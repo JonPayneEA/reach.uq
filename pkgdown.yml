@@ -4,9 +4,10 @@ pkgdown_sha: ~
 articles:
   flode-integration: flode-integration.html
   introduction: introduction.html
+  methods-gallery: methods-gallery.html
   rating-uncertainty: rating-uncertainty.html
   user-guide: user-guide.html
-last_built: 2026-12-21T14:15Z
+last_built: 2026-12-21T14:21Z
 urls:
   reference: https://jonpaynea.github.io/reach.uq/reference
   article: https://jonpaynea.github.io/reach.uq/articles
