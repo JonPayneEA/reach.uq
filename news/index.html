@@ -42,6 +42,10 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.0.9000" id="reachuq-0009000">reach.uq 0.0.0.9000<a class="anchor" aria-label="anchor" href="#reachuq-0009000"></a></h2>
 <div class="section level3">
+<h3 id="changes-0-0-0-9000">Changes<a class="anchor" aria-label="anchor" href="#changes-0-0-0-9000"></a></h3>
+<ul><li>The seeded random streams come from <code><a href="https://rdrr.io/pkg/reach.utils/man/with_seed.html" class="external-link">reach.utils::with_seed()</a></code>, which began as this package’s own helper. Results are unchanged. reach.utils is now an <code>Imports</code> dependency.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="corrections-december-0-0-0-9000">Corrections, December 2026<a class="anchor" aria-label="anchor" href="#corrections-december-0-0-0-9000"></a></h3>
 <p>These gave wrong uncertainties without a warning. Results that used them need recomputing.</p>
 <ul><li>A <code>covariance</code> or <code>correlation</code> with small variances (standard uncertainties of about 1e-4 or less, in the units used) lost some or all of its uncertainty. Validation also passed invalid matrices with small entries. Neither depends on units now.</li>
