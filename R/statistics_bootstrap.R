@@ -63,7 +63,7 @@ uq_bootstrap <- function(x, statistic, type = c("iid", "group", "moving_block"),
   t0 <- as.numeric(statistic(x))
   m <- length(t0)
   Tstar <- matrix(NA_real_, B, m)
-  .with_seed(.hash_seed(seed, "bootstrap", 1L), {
+  reach.utils::with_seed(.hash_seed(seed, "bootstrap", 1L), {
     for (b in seq_len(B)) {
       i <- switch(type,
         iid = sample.int(nobs, nobs, replace = TRUE),

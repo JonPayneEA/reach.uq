@@ -114,7 +114,7 @@ uq_refit_bands <- function(data, refit, predict, n_draws = 500L, level = 0.95, r
     if (is.null(curves)) curves <<- matrix(NA_real_, length(cv), n_draws)
     curves[, d] <<- cv
   }
-  if (is.null(seed)) run() else .with_seed(seed, run())
+  if (is.null(seed)) run() else reach.utils::with_seed(seed, run())
   withheld <- lost > max_lost * n_draws || is.null(curves)
   out <- list(lower = NULL, median = NULL, upper = NULL, n_draws = n_draws, n_lost = lost,
               withheld = withheld, seed = seed)

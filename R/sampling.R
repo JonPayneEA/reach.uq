@@ -13,7 +13,7 @@
 # M standard normals for a named stream.
 .stream <- function(name, M, seed, batch, ncol = 1L) {
   s <- .hash_seed(seed, name, batch)
-  .with_seed(s, matrix(stats::rnorm(M * ncol), M, ncol))
+  reach.utils::with_seed(s, matrix(stats::rnorm(M * ncol), M, ncol))
 }
 
 # Selected columns of a (M x width) stream without holding the whole matrix.
@@ -21,7 +21,7 @@
   s <- .hash_seed(seed, name, batch)
   top <- max(cols)
   out <- matrix(0, M, length(cols))
-  .with_seed(s, {
+  reach.utils::with_seed(s, {
     done <- 0L
     while (done < top) {
       w <- min(chunk, top - done)

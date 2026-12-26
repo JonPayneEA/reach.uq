@@ -1,5 +1,10 @@
 # reach.uq 0.0.0.9000
 
+## Changes
+
+* The seeded random streams come from `reach.utils::with_seed()`, which began as this package's
+  own helper. Results are unchanged. reach.utils is now an `Imports` dependency.
+
 ## Corrections, December 2026
 
 These gave wrong uncertainties without a warning. Results that used them need recomputing.
