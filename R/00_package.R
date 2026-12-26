@@ -4,7 +4,7 @@
 #               streams and small shared utilities
 # Flode Module: reach.uq
 # Tier:         0
-# Dependencies: S7, cli
+# Dependencies: S7, cli, reach.utils
 # ============================================================ #
 
 #' reach.uq: uncertainty quantification for the flode ecosystem
@@ -60,23 +60,6 @@
 }
 
 # Seeded random streams ----------------------------------------------------
-
-# Run `expr` under a fixed seed and Mersenne-Twister/Inversion/Rejection, then
-# restore the caller's RNG state exactly.
-.with_seed <- function(seed, expr) {
-  had <- exists(".Random.seed", envir = globalenv(), inherits = FALSE)
-  old <- if (had) get(".Random.seed", envir = globalenv(), inherits = FALSE)
-  on.exit({
-    if (had) {
-      assign(".Random.seed", old, envir = globalenv())
-    } else if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
-      rm(".Random.seed", envir = globalenv())
-    }
-  }, add = TRUE)
-  set.seed(seed, kind = "Mersenne-Twister", normal.kind = "Inversion",
-           sample.kind = "Rejection")
-  force(expr)
-}
 
 # A stable integer seed from (base seed, stream name, batch). Polynomial hash
 # in doubles, exact below 2^53. The multiplier exceeds any batch number or code
