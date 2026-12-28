@@ -2,6 +2,8 @@
 
 ## Changes
 
+* A component and a budget print what they hold, not their raw structure. A source not yet assessed
+  says so.
 * The seeded random streams come from `reach.utils::with_seed()`, which began as this package's
   own helper. Results are unchanged. reach.utils is now an `Imports` dependency.
 
