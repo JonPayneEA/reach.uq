@@ -171,25 +171,11 @@ unassessed component unless the caller says to record it as a limitation.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">uq_component</span><span class="op">(</span><span class="st">"datum"</span>, standard_uncertainty <span class="op">=</span> <span class="fl">0.003</span>, dependence_group <span class="op">=</span> <span class="st">"gauge_zero"</span>,</span></span>
 <span class="r-in"><span>             units <span class="op">=</span> <span class="st">"m"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;reach.uq::uq_component&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ component_id        : chr "datum"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ source_id           : chr "datum"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ name                : chr "datum"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ estimate            : num NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ standard_uncertainty: num 0.003</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ distribution        : chr "unspecified"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ bias                : num 0</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ sensitivity         : num 1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ units               : chr "m"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ dependence_group    : chr "gauge_zero"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ temporal_model      : chr "none"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ spatial_model       : chr "none"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ applicability       : chr NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ provenance          : list()</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ method_id           : chr NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ method_version      : chr NA</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ scaling             : chr "absolute"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  @ evidence_status     : chr "assessed"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;uq_component&gt; datum</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   standard uncertainty: 0.003 m</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   distribution: unspecified   sensitivity: 1   bias: 0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   dependence group: gauge_zero</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   evidence: assessed</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -124,23 +124,9 @@ limitation.
 ``` r
 uq_component("datum", standard_uncertainty = 0.003, dependence_group = "gauge_zero",
              units = "m")
-#> <reach.uq::uq_component>
-#>  @ component_id        : chr "datum"
-#>  @ source_id           : chr "datum"
-#>  @ name                : chr "datum"
-#>  @ estimate            : num NA
-#>  @ standard_uncertainty: num 0.003
-#>  @ distribution        : chr "unspecified"
-#>  @ bias                : num 0
-#>  @ sensitivity         : num 1
-#>  @ units               : chr "m"
-#>  @ dependence_group    : chr "gauge_zero"
-#>  @ temporal_model      : chr "none"
-#>  @ spatial_model       : chr "none"
-#>  @ applicability       : chr NA
-#>  @ provenance          : list()
-#>  @ method_id           : chr NA
-#>  @ method_version      : chr NA
-#>  @ scaling             : chr "absolute"
-#>  @ evidence_status     : chr "assessed"
+#> <uq_component> datum
+#>   standard uncertainty: 0.003 m
+#>   distribution: unspecified   sensitivity: 1   bias: 0
+#>   dependence group: gauge_zero
+#>   evidence: assessed
 ```
