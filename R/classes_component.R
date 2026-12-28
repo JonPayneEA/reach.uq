@@ -172,6 +172,40 @@ uq_budget <- function(..., id = NULL) {
   .uq_budget_class(id = id, components = unname(comps))
 }
 
+# "0.002 m", "2 %" of the estimate for a relative component, or "not assessed".
+.uncertainty_text <- function(x) {
+  u <- x@standard_uncertainty
+  if (is.na(u)) return("not assessed")
+  if (x@scaling == "relative") return(paste0(format(100 * u, digits = 4), "% of the estimate"))
+  paste0(format(u, digits = 4), if (!is.na(x@units)) paste0(" ", x@units))
+}
+
+S7::method(.s7_print, .uq_component_class) <- function(x, ...) {
+  cat(sprintf("<uq_component> %s%s\n", x@component_id,
+              if (is.na(x@name) || x@name == x@component_id) "" else paste0("  ", x@name)))
+  cat(sprintf("  standard uncertainty: %s\n", .uncertainty_text(x)))
+  cat(sprintf("  distribution: %s   sensitivity: %s   bias: %s\n", x@distribution,
+              format(x@sensitivity, digits = 4), format(x@bias, digits = 4)))
+  if (!is.na(x@dependence_group)) cat(sprintf("  dependence group: %s\n", x@dependence_group))
+  cat(sprintf("  evidence: %s\n", x@evidence_status))
+  invisible(x)
+}
+
+S7::method(.s7_print, .uq_budget_class) <- function(x, ...) {
+  n <- length(x@components)
+  cat(sprintf("<uq_budget> %s  %d %s\n", x@id, n, if (n == 1L) "component" else "components"))
+  if (n) {
+    group <- vapply(x@components, function(k) k@dependence_group, "")
+    lines <- data.frame(
+      id = vapply(x@components, function(k) k@component_id, ""),
+      uncertainty = vapply(x@components, .uncertainty_text, ""),
+      group = ifelse(is.na(group), "independent", group)
+    )
+    print(lines, row.names = FALSE, right = FALSE)
+  }
+  invisible(x)
+}
+
 # Signed amplitude of one component for `estimate`, or NULL if unassessed.
 .component_amp <- function(comp, estimate) {
   u <- comp@standard_uncertainty
