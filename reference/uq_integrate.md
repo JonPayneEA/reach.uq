@@ -47,9 +47,10 @@ uq_integrate(
 
 - window:
 
-  Optional integer or logical index of the elements to integrate.
-  Weights are zero outside it, and trapezoid end weights apply at its
-  ends.
+  Optional integer or logical index of the elements to integrate. It may
+  have gaps, which add nothing: the trapezoidal rule joins only
+  neighbouring elements. Weights are zero outside it, and trapezoid end
+  weights apply at its ends.
 
 - id, units:
 

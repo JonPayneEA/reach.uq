@@ -134,7 +134,12 @@ bias (a fraction).</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Rainfall is non-negative. The quantity has lower bound zero. Where the
+    <p>The resolution term is on the steps with rain. A reading of zero carries none: with it, the
+bound at zero would turn the error of every dry step into rain, and a simulated total would
+come out far too high. Rain too light to register is recorded as not assessed. The term is
+independent from step to step, so it still overstates the uncertainty of a long total from a
+tipping bucket, whose error is about one tip however long the record.</p>
+<p>Rainfall is non-negative. The quantity has lower bound zero. Where the
 realisation would otherwise be negative, sampling truncates the normal
 distribution by inverse-CDF transformation. That changes the mean slightly
 for small values, and that effect is a property of the bound.</p>
@@ -146,9 +151,10 @@ for small values, and that effect is a property of the bound.</p>
 <span class="r-in"><span>                 calibration_rel <span class="op">=</span> <span class="fl">0.03</span>, random_rel <span class="op">=</span> <span class="fl">0.02</span>,</span></span>
 <span class="r-in"><span>                 undercatch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>c <span class="op">=</span> <span class="fl">0.06</span>, u <span class="op">=</span> <span class="fl">0.02</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">g</span><span class="op">@</span><span class="va">limitations</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "first-order (Gaussian linearised) propagation"        </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "undercatch fraction assumed relative to true rainfall"</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "first-order propagation: poor for large u_c"          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "dry steps carry no resolution uncertainty: rain too light to register is not assessed"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "first-order (Gaussian linearised) propagation"                                        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "undercatch fraction assumed relative to true rainfall"                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] "first-order propagation: poor for large u_c"                                          </span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

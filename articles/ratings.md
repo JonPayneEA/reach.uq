@@ -45,7 +45,7 @@ rated <- exp(fitted(fit))
 rs <- uq_log_residual_statistics(g$flow_m3s, rated, n_params = 2)
 rs
 #> <uq_log_residuals> n = 62 (0 missing, 0 non-positive removed)
-#>   mean log bias: 7.165e-18   s_e: 0.1322 (divisor 60, centred on fitted)
+#>   mean log bias: 2.865e-17   s_e: 0.1322 (divisor 60, centred on fitted)
 #>   F = exp(s_e): 1.141   CV = sqrt(exp(s_e^2) - 1): 0.1328
 ```
 
@@ -211,7 +211,7 @@ legend("topright", c("same rating (shared)", "two ratings (separate)"), fill = c
 
 c(shared = sd(ratio_shared), separate = sd(ratio_sep))
 #>     shared   separate 
-#> 0.08884572 0.09763950
+#> 0.08871111 0.09759759
 ```
 
 The shared case is narrower. The separate case ignores that both floods

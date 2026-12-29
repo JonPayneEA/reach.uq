@@ -100,13 +100,13 @@
 <tr>
 <td>Paulton</td>
 <td align="right">97.8</td>
-<td align="right">5.8</td>
+<td align="right">5.0</td>
 <td>Good, 0.2 mm tip size</td>
 </tr>
 <tr>
 <td>Barrow Gurney</td>
 <td align="right">83.4</td>
-<td align="right">5.2</td>
+<td align="right">4.2</td>
 <td>Flagged Suspect for every step</td>
 </tr>
 <tr>
@@ -118,7 +118,7 @@
 </tbody>
 </table>
 <p>The 5 per cent calibration uncertainty is an <strong>assumption</strong> for illustration. It is not a measurement of these gauges, and it dominates every total. Naming the calibration source as shared across the three gauges raises the uncertainty of their mean from 2.7 mm to 4.7 mm.</p>
-<p>The example also exposed a limitation. <code><a href="reference/uq_rainfall.html">uq_rainfall()</a></code> treats the resolution term as independent noise at every step. For a tipping bucket that overstates the accumulated resolution uncertainty. See <code>validation/rain_gauge_example.md</code> and limitation 15 in <code>documentation/scientific_limitations.md</code>.</p>
+<p>The example also exposed a limitation. <code><a href="reference/uq_rainfall.html">uq_rainfall()</a></code> treats the resolution term as independent noise at every step with rain. For a tipping bucket that overstates the accumulated resolution uncertainty. See <code>validation/rain_gauge_example.md</code> and limitation 15 in <code>documentation/scientific_limitations.md</code>.</p>
 </div>
 <div class="section level3">
 <h3 id="shared-error-against-independent-noise">Shared error against independent noise<a class="anchor" aria-label="anchor" href="#shared-error-against-independent-noise"></a>

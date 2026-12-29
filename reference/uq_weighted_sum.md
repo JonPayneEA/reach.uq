@@ -44,7 +44,10 @@ uq_weighted_sum(
 - na.rm:
 
   Drop missing elements from the sum. The number dropped is recorded in
-  the result's limitations. The default, `FALSE`, returns `NA`.
+  the result's limitations. The default, `FALSE`, returns `NA`. With
+  `require_unit_sum` the remaining weights are scaled up to sum to one,
+  so an areal average stays an average; without it the missing elements
+  add nothing to the sum, as if they were zero.
 
 - require_unit_sum:
 

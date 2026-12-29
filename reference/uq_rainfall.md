@@ -74,6 +74,14 @@ A `uq_quantity`.
 
 ## Details
 
+The resolution term is on the steps with rain. A reading of zero carries
+none: with it, the bound at zero would turn the error of every dry step
+into rain, and a simulated total would come out far too high. Rain too
+light to register is recorded as not assessed. The term is independent
+from step to step, so it still overstates the uncertainty of a long
+total from a tipping bucket, whose error is about one tip however long
+the record.
+
 Rainfall is non-negative. The quantity has lower bound zero. Where the
 realisation would otherwise be negative, sampling truncates the normal
 distribution by inverse-CDF transformation. That changes the mean
@@ -86,7 +94,8 @@ g <- uq_rainfall(c(0, 1.2, 3.4, 0.2), id = "gauge1", resolution = 0.2,
                  calibration_rel = 0.03, random_rel = 0.02,
                  undercatch = list(c = 0.06, u = 0.02))
 g@limitations
-#> [1] "first-order (Gaussian linearised) propagation"        
-#> [2] "undercatch fraction assumed relative to true rainfall"
-#> [3] "first-order propagation: poor for large u_c"          
+#> [1] "dry steps carry no resolution uncertainty: rain too light to register is not assessed"
+#> [2] "first-order (Gaussian linearised) propagation"                                        
+#> [3] "undercatch fraction assumed relative to true rainfall"                                
+#> [4] "first-order propagation: poor for large u_c"                                          
 ```

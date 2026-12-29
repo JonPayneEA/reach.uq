@@ -97,7 +97,9 @@ errors do (\(N u^2\)).</p>
 
 <dt id="arg-na-rm">na.rm<a class="anchor" aria-label="anchor" href="#arg-na-rm"></a></dt>
 <dd><p>Drop missing elements from the sum. The number dropped is recorded
-in the result's limitations. The default, <code>FALSE</code>, returns <code>NA</code>.</p></dd>
+in the result's limitations. The default, <code>FALSE</code>, returns <code>NA</code>. With <code>require_unit_sum</code> the
+remaining weights are scaled up to sum to one, so an areal average stays an average; without
+it the missing elements add nothing to the sum, as if they were zero.</p></dd>
 
 
 <dt id="arg-require-unit-sum">require_unit_sum<a class="anchor" aria-label="anchor" href="#arg-require-unit-sum"></a></dt>

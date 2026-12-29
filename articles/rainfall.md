@@ -82,8 +82,8 @@ legend("topleft", c("resolution (0.2 mm steps)", "added by 5% calibration", "com
 ## 3. The wettest hours, with their uncertainty
 
 The bars are the readings. The vertical lines are plus and minus two
-standard uncertainties. Dry steps still carry the resolution term, so
-the lines do not shrink to nothing.
+standard uncertainties. A dry step has no line: rain too light to
+register is not assessed.
 
 ``` r
 
@@ -190,9 +190,9 @@ factor of `sqrt(3)`. Shared errors cut it by none.
 ## 6. A known weakness: resolution over a whole month
 
 The package applies the resolution term as independent noise at every
-step, including dry ones. For a tipping bucket, the error in a total is
-bounded by about one tip, because the tips are counted, not guessed. So
-the package overstates the resolution part of a monthly total.
+step with rain. For a tipping bucket, the error in a total is bounded by
+about one tip, because the tips are counted, not guessed. So the package
+overstates the resolution part of a monthly total.
 
 ``` r
 

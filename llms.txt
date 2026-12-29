@@ -58,8 +58,8 @@ accumulation with its 2u band
 
 | Gauge | Monthly total (mm) | Standard uncertainty (mm) | Note |
 |----|---:|---:|----|
-| Paulton | 97.8 | 5.8 | Good, 0.2 mm tip size |
-| Barrow Gurney | 83.4 | 5.2 | Flagged Suspect for every step |
+| Paulton | 97.8 | 5.0 | Good, 0.2 mm tip size |
+| Barrow Gurney | 83.4 | 4.2 | Flagged Suspect for every step |
 | Keynsham | 98.9 | 4.9 | 27 steps missing, resolution not assessed |
 
 The 5 per cent calibration uncertainty is an **assumption** for
@@ -69,9 +69,9 @@ gauges raises the uncertainty of their mean from 2.7 mm to 4.7 mm.
 
 The example also exposed a limitation.
 [`uq_rainfall()`](https://jonpayneea.github.io/reach.uq/reference/uq_rainfall.md)
-treats the resolution term as independent noise at every step. For a
-tipping bucket that overstates the accumulated resolution uncertainty.
-See `validation/rain_gauge_example.md` and limitation 15 in
+treats the resolution term as independent noise at every step with rain.
+For a tipping bucket that overstates the accumulated resolution
+uncertainty. See `validation/rain_gauge_example.md` and limitation 15 in
 `documentation/scientific_limitations.md`.
 
 ### Shared error against independent noise

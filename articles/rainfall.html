@@ -143,8 +143,8 @@ dominates.</p>
 <h2 id="the-wettest-hours-with-their-uncertainty">3. The wettest hours, with their uncertainty<a class="anchor" aria-label="anchor" href="#the-wettest-hours-with-their-uncertainty"></a>
 </h2>
 <p>The bars are the readings. The vertical lines are plus and minus two
-standard uncertainties. Dry steps still carry the resolution term, so
-the lines do not shrink to nothing.</p>
+standard uncertainties. A dry step has no line: rain too light to
+register is not assessed.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">g</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_rainfall.html">uq_rainfall</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">Paulton</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span>, id <span class="op">=</span> <span class="st">"Paulton"</span>, resolution <span class="op">=</span> <span class="fl">0.2</span>, calibration_rel <span class="op">=</span> <span class="va">cal</span>,</span>
 <span>                 calibration_id <span class="op">=</span> <span class="st">"cal_Paulton"</span><span class="op">)</span></span>
@@ -238,9 +238,9 @@ factor of <code>sqrt(3)</code>. Shared errors cut it by none.</p>
 <h2 id="a-known-weakness-resolution-over-a-whole-month">6. A known weakness: resolution over a whole month<a class="anchor" aria-label="anchor" href="#a-known-weakness-resolution-over-a-whole-month"></a>
 </h2>
 <p>The package applies the resolution term as independent noise at every
-step, including dry ones. For a tipping bucket, the error in a total is
-bounded by about one tip, because the tips are counted, not guessed. So
-the package overstates the resolution part of a monthly total.</p>
+step with rain. For a tipping bucket, the error in a total is bounded by
+about one tip, because the tips are counted, not guessed. So the package
+overstates the resolution part of a monthly total.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_rainfall.html">uq_rainfall</a></span><span class="op">(</span><span class="va">w</span><span class="op">$</span><span class="va">Paulton</span><span class="op">[</span><span class="va">ok</span><span class="op">]</span>, id <span class="op">=</span> <span class="st">"P"</span>, resolution <span class="op">=</span> <span class="fl">0.2</span><span class="op">)</span>          <span class="co"># resolution term only</span></span>
 <span><span class="va">u_pkg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/uq_standard.html">uq_standard</a></span><span class="op">(</span><span class="fu"><a href="../reference/uq_weighted_sum.html">uq_weighted_sum</a></span><span class="op">(</span><span class="va">p</span>, <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">p</span><span class="op">@</span><span class="va">estimate</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
