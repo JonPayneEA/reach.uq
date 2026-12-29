@@ -53,6 +53,12 @@ independent between gauges: the calibration bias is one source per gauge, and
 the same \code{calibration_id} on two gauges makes them share it.
 }
 \details{
+The resolution term is on the steps with rain. A reading of zero carries none: with it, the
+bound at zero would turn the error of every dry step into rain, and a simulated total would
+come out far too high. Rain too light to register is recorded as not assessed. The term is
+independent from step to step, so it still overstates the uncertainty of a long total from a
+tipping bucket, whose error is about one tip however long the record.
+
 Rainfall is non-negative. The quantity has lower bound zero. Where the
 realisation would otherwise be negative, sampling truncates the normal
 distribution by inverse-CDF transformation. That changes the mean slightly

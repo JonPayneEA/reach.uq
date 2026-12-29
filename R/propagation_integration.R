@@ -37,7 +37,8 @@
 #' @param time Optional times, one per element: `POSIXct`, `Date`, `difftime`, or
 #'   numeric seconds. Dates and difftimes are converted to seconds.
 #' @param rule `"rectangular"` or `"trapezoid"`.
-#' @param window Optional integer or logical index of the elements to integrate.
+#' @param window Optional integer or logical index of the elements to integrate. It may have
+#'   gaps, which add nothing: the trapezoidal rule joins only neighbouring elements.
 #'   Weights are zero outside it, and trapezoid end weights apply at its ends.
 #' @param id,units Identifier and units of the result. The default units are
 #'   those of `x` times seconds, as text.
@@ -53,13 +54,19 @@ uq_integrate <- function(x, dt = NULL, time = NULL, rule = c("rectangular", "tra
   n <- length(x@estimate)
   sel <- if (is.null(window)) seq_len(n) else seq_len(n)[window]
   if (anyNA(sel) || !length(sel)) .abort("{.arg window} selects no valid elements.", "uq_error_input")
+  sel <- sort(unique(sel))
   m <- length(sel)
+  # Whether each element but the last is next to the one after it: a gap in the window is no
+  # part of the integral.
+  joined <- diff(sel) == 1L
   if (!is.null(time)) {
     if (length(time) != n) .abort("{.arg time} needs one value per element.", "uq_error_length")
     tt <- .as_seconds(time)
     if (is.unsorted(tt, strictly = TRUE)) .abort("{.arg time} must be strictly increasing.", "uq_error_input")
-    iv <- diff(tt[sel])
-    dtv <- if (rule == "rectangular") c(iv, if (m > 1L) utils::tail(iv, 1L) else NA_real_) else iv
+    # Each element stands for the time to the next one in the series; the last, for the interval
+    # before it.
+    iv <- diff(tt)
+    dtv <- if (rule == "trapezoid") iv else c(iv, if (n > 1L) utils::tail(iv, 1L) else NA_real_)
   } else {
     if (is.null(dt)) .abort("Give {.arg dt} or {.arg time}.", "uq_error_input")
     dt <- .as_seconds(dt)
@@ -77,6 +84,7 @@ uq_integrate <- function(x, dt = NULL, time = NULL, rule = c("rectangular", "tra
     if (m < 2L) .abort("Trapezoidal integration needs at least two elements.", "uq_error_input")
     iv <- if (length(dtv) == 1L) rep(dtv, m - 1L) else if (length(dtv) == m - 1L) dtv else if (length(dtv) == n - 1L) dtv[sel[-m]] else
       .abort("{.arg dt} must have length 1 or one per interval.", "uq_error_length")
+    iv <- iv * joined
     ww <- numeric(m)
     ww[-m] <- ww[-m] + iv / 2
     ww[-1L] <- ww[-1L] + iv / 2

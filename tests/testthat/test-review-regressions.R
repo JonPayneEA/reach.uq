@@ -161,3 +161,49 @@ test_that("uq_refit_bands() with a seed leaves the caller's random state alone",
   b <- uq_refit_bands(d, f, coef, n_draws = 5)
   expect_equal(b$lower, a$lower)
 })
+
+test_that("dry steps add no rain to a simulated total", {
+  # Five wet steps of 1 mm among 95 dry ones: 5 mm, not 9.4 mm.
+  r <- uq_rainfall(c(rep(0, 95), rep(1, 5)), id = "g", resolution = 0.2)
+  m <- uq_monte_carlo(r, sum, n = 4000, seed = 1)
+  # u of the total: sqrt(5) * 0.2 / sqrt(12) = 0.1291. The mean's error is that over sqrt(4000).
+  expect_equal(uq_standard(uq_weighted_sum(r, rep(1, 100))), sqrt(5) * 0.2 / sqrt(12))
+  expect_lt(abs(m@mean - 5), 0.01)
+  expect_lt(abs(m@sd - 0.1291), 0.006)
+  expect_match(r@limitations, "dry steps", all = FALSE)
+  # One reading, and one with a missing value
+  expect_equal(uq_standard(uq_rainfall(0, id = "a", resolution = 0.2)), 0)
+  expect_equal(uq_standard(uq_rainfall(1, id = "b", resolution = 0.2)), 0.2 / sqrt(12))
+  gap <- uq_rainfall(c(0, NA, 1), id = "c", resolution = 0.2, undercatch = list(c = 0.1, u = 0))
+  expect_equal(uq_standard(gap)[c(1, 3)], c(0, 0.2 / sqrt(12) / 0.9))
+})
+
+test_that("an average with a gauge missing is the average of the others", {
+  x <- uq_quantity(c(10, NA, 4), u = 1, id = "x")
+  # 0.5 and 0.25 become 2/3 and 1/3: 10 * 2/3 + 4 / 3 = 8, u = sqrt(4 + 1) / 3.
+  a <- uq_weighted_sum(x, c(0.5, 0.25, 0.25), na.rm = TRUE, require_unit_sum = TRUE)
+  expect_equal(a@estimate, 8)
+  expect_equal(uq_standard(a), sqrt(5) / 3)
+  expect_match(a@limitations, "scaled up", all = FALSE)
+  # Two averages at once, the second wholly on the missing gauge
+  both <- uq_weighted_sum(x, rbind(c(0.5, 0.25, 0.25), c(0, 1, 0)), na.rm = TRUE,
+                          require_unit_sum = TRUE)
+  expect_equal(both@estimate, c(8, NA))
+  # A plain sum is not scaled: 5 + 1.
+  expect_equal(uq_weighted_sum(x, c(0.5, 0.25, 0.25), na.rm = TRUE)@estimate, 6)
+})
+
+test_that("a gap in the window is not part of the integral", {
+  q <- uq_quantity(rep(1, 10), u = 1, id = "q")
+  at <- 900 * (0:9)
+  # Steps 1, 2 and 10: three steps of 900 s, and by trapezium only the pair 1 to 2.
+  expect_equal(uq_integrate(q, time = at, window = c(1, 2, 10))@estimate, 2700)
+  expect_equal(uq_integrate(q, dt = 900, window = c(10, 1, 2))@estimate, 2700)
+  for (how in list(list(time = at), list(dt = 900), list(dt = rep(900, 9)))) {
+    out <- do.call(uq_integrate, c(list(q, rule = "trapezoid", window = c(1, 2, 10)), how))
+    expect_equal(out@estimate, 900)
+  }
+  # The last step of a window lasts until the next reading: 10 s + 20 s, not 10 s + 10 s.
+  uneven <- uq_quantity(rep(1, 3), u = 1, id = "u")
+  expect_equal(uq_integrate(uneven, time = c(0, 10, 30), window = 1:2)@estimate, 30)
+})

@@ -67,6 +67,12 @@ uq_rainfall_undercatch <- function(p_obs, c, u_c, c_id = NULL, id = NULL) {
 #' independent between gauges: the calibration bias is one source per gauge, and
 #' the same `calibration_id` on two gauges makes them share it.
 #'
+#' The resolution term is on the steps with rain. A reading of zero carries none: with it, the
+#' bound at zero would turn the error of every dry step into rain, and a simulated total would
+#' come out far too high. Rain too light to register is recorded as not assessed. The term is
+#' independent from step to step, so it still overstates the uncertainty of a long total from a
+#' tipping bucket, whose error is about one tip however long the record.
+#'
 #' Rainfall is non-negative. The quantity has lower bound zero. Where the
 #' realisation would otherwise be negative, sampling truncates the normal
 #' distribution by inverse-CDF transformation. That changes the mean slightly
@@ -118,6 +124,10 @@ uq_rainfall <- function(rain, id = NULL, units = "mm", resolution = NULL,
   } else {
     uq_quantity(rain, u = 0, id = id, units = units, bounds = c(0, Inf), index = index)
   }
+  if (!is.null(resolution) && any(rain == 0, na.rm = TRUE)) {
+    q <- .dry_steps_exact(q, paste0(id, "/resolution"), which(rain == 0))
+    lim <- c(lim, "dry steps carry no resolution uncertainty: rain too light to register is not assessed")
+  }
   if (!is.null(calibration_id) && length(comps)) {
     # a user-named calibration source is shared across gauges: use it verbatim
     L <- q@loadings
@@ -142,4 +152,16 @@ uq_rainfall <- function(rain, id = NULL, units = "mm", resolution = NULL,
                        limitations = unique(c(q@limitations, lim)))
   }
   q
+}
+
+# The quantity with one source of independent error taken off the steps `dry`. A quantity of one
+# element holds its independent sources as loadings.
+.dry_steps_exact <- function(q, source, dry) {
+  independent <- q@independent
+  loadings <- q@loadings
+  if (!is.null(independent[[source]])) independent[[source]][dry] <- 0
+  if (source %in% colnames(loadings)) loadings[dry, source] <- 0
+  .new_quantity(id = q@id, estimate = q@estimate, units = q@units, loadings = loadings,
+                independent = independent, bounds = q@bounds, bias = q@bias, index = q@index,
+                components = q@components, provenance = q@provenance, limitations = q@limitations)
 }

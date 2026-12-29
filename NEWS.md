@@ -7,6 +7,21 @@
 * The seeded random streams come from `reach.utils::with_seed()`, which began as this package's
   own helper. Results are unchanged. reach.utils is now an `Imports` dependency.
 
+## Corrections, 29 December 2026
+
+Results that used these need recomputing.
+
+* **A simulated rain total from `uq_rainfall()` with a `resolution` came out far too high.** Every dry
+  step carried the resolution term, and the bound at zero turned that error into rain: 5 mm in 100
+  steps came out as 9.4 mm. The term is now on the steps with rain alone, and the limitations say
+  that rain too light to register is not assessed. First-order uncertainties of totals fall too:
+  the month at Paulton goes from 5.8 to 5.0 mm.
+* `uq_weighted_sum()` with `na.rm` and `require_unit_sum` scales the weights of the gauges present up
+  to one. With one of two gauges missing it halved the catchment's rain. Without
+  `require_unit_sum` it is still a plain sum.
+* `uq_integrate()` counted a gap in its `window` as if it held data. The last element of a window now
+  lasts until the next reading in the series, not for as long as the interval before it.
+
 ## Corrections, December 2026
 
 These gave wrong uncertainties without a warning. Results that used them need recomputing.

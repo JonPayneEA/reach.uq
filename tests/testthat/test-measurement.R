@@ -138,7 +138,7 @@ test_that("rainfall realisations are non-negative and are not clipped", {
   g <- uq_rainfall(c(0, 0.2, 0.2), id = "tiny", resolution = 0.5, random_rel = 0.3)
   s <- uq_sample(g, 20000, seed = 1)
   expect_true(all(s >= 0))
-  expect_equal(sum(s == 0), 0)
+  expect_equal(sum(s[, 2:3] == 0), 0)
 })
 
 test_that("catchment rainfall: shared gauge bias does not average out", {
