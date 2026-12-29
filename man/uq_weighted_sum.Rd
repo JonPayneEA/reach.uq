@@ -24,7 +24,9 @@ uq_weighted_sum(
 \item{units}{Units of the result. Defaults to the units of \code{x}.}
 
 \item{na.rm}{Drop missing elements from the sum. The number dropped is recorded
-in the result's limitations. The default, \code{FALSE}, returns \code{NA}.}
+in the result's limitations. The default, \code{FALSE}, returns \code{NA}. With \code{require_unit_sum} the
+remaining weights are scaled up to sum to one, so an areal average stays an average; without
+it the missing elements add nothing to the sum, as if they were zero.}
 
 \item{require_unit_sum}{Require the weights of each output to sum to one
 (for an areal average).}

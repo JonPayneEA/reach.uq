@@ -26,7 +26,9 @@
 #' @param id Identifier of the result.
 #' @param units Units of the result. Defaults to the units of `x`.
 #' @param na.rm Drop missing elements from the sum. The number dropped is recorded
-#'   in the result's limitations. The default, `FALSE`, returns `NA`.
+#'   in the result's limitations. The default, `FALSE`, returns `NA`. With `require_unit_sum` the
+#'   remaining weights are scaled up to sum to one, so an areal average stays an average; without
+#'   it the missing elements add nothing to the sum, as if they were zero.
 #' @param require_unit_sum Require the weights of each output to sum to one
 #'   (for an areal average).
 #' @param tol Tolerance for the unit-sum check.
@@ -45,8 +47,24 @@ uq_weighted_sum <- function(x, w, id = NULL, units = NULL, na.rm = FALSE,
   if (require_unit_sum && any(abs(rowSums(W) - 1) > tol)) {
     .abort("Weights must sum to one (found {signif(rowSums(W), 8)}).", "uq_error_weights")
   }
+  gone <- is.na(x@estimate)
+  if (na.rm && require_unit_sum && any(gone)) return(.average_present(x, W, gone, id, units))
   .reduce(x, W, id = if (is.null(id)) .auto_id("wsum") else id,
           units = if (is.null(units)) x@units else units, na.rm = na.rm)
+}
+
+# The average over the elements present, the weights of each output scaled up to sum to one. NA
+# where none of an output's weight is on an element that is present.
+.average_present <- function(x, W, gone, id, units) {
+  W[, gone] <- 0
+  left <- rowSums(W)
+  W[left != 0, ] <- W[left != 0, , drop = FALSE] / left[left != 0]
+  out <- .reduce(x, W, id = if (is.null(id)) .auto_id("wsum") else id,
+                 units = if (is.null(units)) x@units else units, na.rm = TRUE,
+                 estimate = ifelse(left != 0, as.numeric(W %*% replace(x@estimate, gone, 0)), NA))
+  .new_quantity(id = out@id, estimate = out@estimate, units = out@units, loadings = out@loadings,
+                bias = out@bias, provenance = out@provenance, method_id = out@method_id,
+                limitations = c(out@limitations, "the weights of the elements present were scaled up to sum to one"))
 }
 
 #' Impose a correlation between two quantities
